@@ -1,226 +1,905 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rapitienda Campo Alegre | Cartago, Valle</title>
-    
-    <link rel="icon" type="image/png" href="logo.jpg">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
-        .bg-navy { background-color: #0D214F; }
-        .text-navy { color: #0D214F; }
-        .bg-brand-red { background-color: #E32626; }
-        .bg-whatsapp { background-color: #25D366; }
-        .rounded-custom { border-radius: 2.5rem; }
-        
-        @keyframes float-animation {
-            0% { transform: translateY(0px) scale(1); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
-            50% { transform: translateY(-10px) scale(1.05); box-shadow: 0 20px 30px rgba(0,0,0,0.1); }
-            100% { transform: translateY(0px) scale(1); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
-        }
-        .btn-whatsapp-float {
-            animation: float-animation 3s ease-in-out infinite;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rapitienda Campo Alegre | Cartago, Valle</title>
+  <meta name="description" content="Rapitienda Campo Alegre en Cartago, Valle del Cauca. Tu mercado completo en Calle 37 1A-04 con frescura, variedad y domicilios express." />
 
-        .img-card {
-            transition: all 0.4s ease;
-            overflow: hidden;
+  <!-- Favicon original -->
+  <link rel="icon" type="image/png" href="logo.jpg" />
+
+  <!-- Tipografía Poppins (identidad original) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#0D214F',
+              light: '#163375',
+              dark: '#081533',
+            },
+            brandred: {
+              DEFAULT: '#E32626',
+              dark: '#C41C1C',
+              soft: '#FEF2F2',
+            },
+            whatsapp: {
+              DEFAULT: '#25D366',
+              dark: '#1EBE5D',
+            }
+          },
+          boxShadow: {
+            'soft': '0 15px 40px -15px rgba(13, 33, 79, 0.12)',
+            'navy-glow': '0 18px 35px -10px rgba(13, 33, 79, 0.35)',
+            'red-glow': '0 12px 30px -8px rgba(227, 38, 38, 0.35)',
+          }
         }
-        .img-card:hover img {
-            transform: scale(1.1);
-        }
-    </style>
+      }
+    };
+  </script>
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Glassmorphism para barra de navegación y tarjetas flotantes */
+    .glass {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Animación suave del botón flotante de WhatsApp */
+    @keyframes float-wa {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-7px) scale(1.04); }
+    }
+    .btn-whatsapp-float {
+      animation: float-wa 3.2s ease-in-out infinite;
+    }
+
+    /* Efecto zoom elegante en tarjetas de galería */
+    .gallery-card img {
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .gallery-card:hover img {
+      transform: scale(1.08);
+    }
+
+    /* Animación de entrada al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Patrón sutil de puntos para fondo hero y sección navy */
+    .bg-dot-pattern {
+      background-image: radial-gradient(rgba(13, 33, 79, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .bg-dot-pattern-light {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+  </style>
 </head>
-<body class="bg-gray-50 text-gray-800">
 
-    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-md py-3 px-6 flex justify-between items-center">
-        <div class="flex items-center gap-3">
-            <img src="logo.jpg" alt="Logo Rapitienda" class="w-10 h-10 object-contain rounded-full">
-            <span class="font-bold text-lg tracking-tighter text-navy uppercase hidden md:block">Rapitienda Campo Alegre</span>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brandred selection:text-white overflow-x-hidden">
+
+  <!-- ==================== NAVBAR FLOTANTE MODERNA ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 px-4 pt-3 sm:pt-4">
+    <nav class="max-w-7xl mx-auto glass bg-white/90 border border-slate-200/80 shadow-soft rounded-2xl px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4">
+      
+      <!-- Logo + Nombre -->
+      <a href="#inicio" class="flex items-center gap-3 group shrink-0">
+        <div class="relative">
+          <img
+            src="logo.jpg"
+            alt="Logo Rapitienda Campo Alegre"
+            onerror="this.onerror=null; this.src='https://placehold.co/100x100/0D214F/FFFFFF?text=RCA';"
+            class="w-11 h-11 object-cover rounded-full ring-2 ring-navy/10 group-hover:ring-brandred transition-all shadow-sm"
+          />
+          <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-whatsapp border-2 border-white rounded-full"></span>
         </div>
-        <a href="https://wa.me/573225713087?text=Hola%20👋,%20quiero%20hacer%20un%20pedido%20a%20domicilio.%0A%0AEnseguida%20les%20envío%20mi%20lista%20de%20productos%20😊%0A%0A¿Me%20confirman%20disponibilidad,%20por%20favor?" target="_blank" class="bg-whatsapp text-white px-5 py-2.5 rounded-full font-bold hover:bg-green-600 transition-all flex items-center gap-2 shadow-lg text-sm">
-            <img src="logo whatsapp.png" alt="WhatsApp" class="w-5 h-5 object-contain">
-            Pedir Domicilio
+        <div class="leading-tight">
+          <span class="block font-extrabold text-sm sm:text-base tracking-tight text-navy uppercase">Rapitienda</span>
+          <span class="block text-[11px] font-bold tracking-widest text-brandred uppercase">Campo Alegre</span>
+        </div>
+      </a>
+
+      <!-- Enlaces de navegación (Desktop) -->
+      <div class="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-600">
+        <a href="#inicio" class="px-3.5 py-2 rounded-xl hover:bg-slate-100 hover:text-navy transition-colors">Inicio</a>
+        <a href="#galeria" class="px-3.5 py-2 rounded-xl hover:bg-slate-100 hover:text-navy transition-colors">Nuestra Tienda</a>
+        <a href="#calidad" class="px-3.5 py-2 rounded-xl hover:bg-slate-100 hover:text-navy transition-colors">Calidad</a>
+        <a href="#pagos" class="px-3.5 py-2 rounded-xl hover:bg-slate-100 hover:text-navy transition-colors">Medios de Pago</a>
+        <a href="#contacto" class="px-3.5 py-2 rounded-xl hover:bg-slate-100 hover:text-navy transition-colors">Visítanos</a>
+      </div>
+
+      <!-- Acciones derecha -->
+      <div class="flex items-center gap-2">
+        <a
+          href="https://wa.me/573225713087?text=Hola%20👋,%20quiero%20hacer%20un%20pedido%20a%20domicilio.%0A%0AEnseguida%20les%20envío%20mi%20lista%20de%20productos%20😊%0A%0A¿Me%20confirman%20disponibilidad,%20por%20favor?"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-whatsapp hover:bg-whatsapp-dark text-white px-4 sm:px-5 py-2.5 rounded-xl font-bold transition-all flex items-center gap-2 shadow-md hover:shadow-lg hover:-translate-y-0.5 text-xs sm:text-sm"
+        >
+          <img
+            src="logo whatsapp.png"
+            alt="WhatsApp"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            class="w-5 h-5 object-contain"
+          />
+          <i class="fab fa-whatsapp text-lg hidden"></i>
+          <span>Pedir Domicilio</span>
         </a>
+
+        <!-- Botón Menú Móvil -->
+        <button id="mobileMenuBtn" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl bg-slate-100 text-navy hover:bg-slate-200 transition-colors">
+          <i class="fas fa-bars text-lg"></i>
+        </button>
+      </div>
     </nav>
 
-    <header class="pt-32 pb-12 px-6 bg-white">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-10">
-            <div class="flex-1 space-y-6">
-                <img src="logo.jpg" alt="Logo Principal" class="w-32 h-32 md:w-40 md:h-40 object-contain rounded-full shadow-xl border-4 border-gray-50 mb-4">
-                
-                <div class="inline-flex items-center gap-2 bg-red-50 text-brand-red px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
-                    <span class="relative flex h-3 w-3">
-                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                      <span class="relative inline-flex rounded-full h-3 w-3 bg-red-600"></span>
-                    </span>
-                    Abierto para atenderte
-                </div>
-                
-                <h1 class="text-4xl md:text-6xl font-extrabold text-navy leading-tight">
-                    Tu mercado completo en <span class="text-brand-red">Cartago</span>
-                </h1>
-                
-                <p class="text-lg text-gray-600 leading-relaxed">
-                    Ubicados en el corazón de <b>Campo Alegre</b>. Ofrecemos frescura, variedad y el mejor servicio a domicilio de la zona. ¡Haz tu pedido ahora!
-                </p>
-                
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="https://wa.me/573225713087?text=Hola%20👋,%20quiero%20hacer%20un%20pedido%20a%20domicilio.%0A%0AEnseguida%20les%20envío%20mi%20lista%20de%20productos%20😊%0A%0A¿Me%20confirman%20disponibilidad,%20por%20favor?" target="_blank" class="bg-navy text-white px-8 py-4 rounded-2xl font-bold hover:bg-black transition text-center shadow-xl flex items-center justify-center gap-3 group">
-                        <i class="fas fa-shopping-basket group-hover:animate-bounce"></i>
-                        Pedir Domicilio Ahora
-                    </a>
-                </div>
-            </div>
-            
-            <div class="flex-1 w-full text-center">
-                <div class="relative rounded-custom overflow-hidden shadow-2xl border-[12px] border-white inline-block">
-                    <img src="Rapitienda (4).jpeg" alt="Fachada Rapitienda" class="w-full h-[450px] object-cover mx-auto">
-                    <div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur p-4 rounded-3xl shadow-lg border border-gray-100">
-                        <p class="text-navy font-bold text-sm flex items-center justify-center gap-2">
-                            <i class="fas fa-map-marker-alt text-brand-red"></i> Calle 37 1A-04, Cartago
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
+    <!-- Menú desplegable móvil -->
+    <div id="mobileMenu" class="hidden lg:hidden max-w-7xl mx-auto mt-2 glass bg-white/95 border border-slate-200 rounded-2xl p-4 shadow-xl">
+      <div class="flex flex-col gap-1 text-sm font-semibold text-navy">
+        <a href="#inicio" class="mobile-link px-4 py-3 rounded-xl hover:bg-slate-100">Inicio</a>
+        <a href="#galeria" class="mobile-link px-4 py-3 rounded-xl hover:bg-slate-100">Nuestra Tienda</a>
+        <a href="#calidad" class="mobile-link px-4 py-3 rounded-xl hover:bg-slate-100">Calidad</a>
+        <a href="#pagos" class="mobile-link px-4 py-3 rounded-xl hover:bg-slate-100">Medios de Pago</a>
+        <a href="#contacto" class="mobile-link px-4 py-3 rounded-xl hover:bg-slate-100">Visítanos</a>
+        <a href="tel:+573225713087" class="mt-2 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-navy text-white font-bold">
+          <i class="fas fa-phone-alt"></i> Llamar: 322 571 3087
+        </a>
+      </div>
+    </div>
+  </header>
 
-    <section class="py-16 px-6 max-w-7xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="img-card rounded-[2rem] shadow-lg h-64 border-2 border-white">
-                <img src="Rapitienda (3).jpeg" alt="Interior" class="w-full h-full object-cover">
+  <main id="inicio">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative pt-32 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-6 bg-white bg-dot-pattern overflow-hidden">
+      <!-- Destellos corporativos suaves de fondo -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brandred/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 -left-24 w-96 h-96 rounded-full bg-navy/10 blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto relative z-10 grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Columna Izquierda: Identidad + Copy + CTAs -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+          
+          <!-- Logo principal + Badge de estado -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <img
+              src="logo.jpg"
+              alt="Logo Principal Rapitienda Campo Alegre"
+              onerror="this.onerror=null; this.src='https://placehold.co/160x160/0D214F/FFFFFF?text=RCA';"
+              class="w-24 h-24 sm:w-28 sm:h-28 object-cover rounded-full shadow-xl ring-4 ring-white border border-slate-100"
+            />
+            <div class="space-y-2">
+              <div class="inline-flex items-center gap-2 bg-brandred-soft border border-red-200/80 text-brandred px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm">
+                <span class="relative flex h-2.5 w-2.5">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brandred"></span>
+                </span>
+                Abierto para atenderte
+              </div>
+              <p class="text-xs font-semibold text-slate-500 flex items-center justify-center lg:justify-start gap-1.5">
+                <i class="fas fa-map-marker-alt text-brandred"></i>
+                Campo Alegre · Cartago, Valle
+              </p>
             </div>
-            <div class="img-card rounded-[2rem] shadow-lg h-64 border-2 border-white">
-                <img src="Rapitienda (2).jpeg" alt="Noche" class="w-full h-full object-cover">
-            </div>
-            <div class="img-card rounded-[2rem] shadow-lg h-64 border-2 border-white">
-                <img src="Rapitienda (1).jpeg" alt="Fachada" class="w-full h-full object-cover">
-            </div>
+          </div>
+
+          <!-- Titular Principal -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-navy leading-[1.1] tracking-tight">
+            Tu mercado completo en <span class="text-brandred relative inline-block">Cartago
+              <svg class="absolute -bottom-2 left-0 w-full h-3 text-brandred/30" viewBox="0 0 200 12" fill="none" preserveAspectRatio="none">
+                <path d="M2 9.5C50 2.5 150 2.5 198 9.5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </h1>
+
+          <!-- Descripción -->
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
+            Ubicados en el corazón de <strong class="text-navy">Campo Alegre</strong>. Ofrecemos frescura, variedad y el mejor servicio a domicilio de la zona. ¡Haz tu pedido ahora!
+          </p>
+
+          <!-- Botones de Acción -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a
+              href="https://wa.me/573225713087?text=Hola%20👋,%20quiero%20hacer%20un%20pedido%20a%20domicilio.%0A%0AEnseguida%20les%20envío%20mi%20lista%20de%20productos%20😊%0A%0A¿Me%20confirman%20disponibilidad,%20por%20favor?"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto bg-navy hover:bg-navy-dark text-white px-7 py-4 rounded-2xl font-bold transition-all text-center shadow-navy-glow hover:-translate-y-0.5 flex items-center justify-center gap-3 group"
+            >
+              <i class="fas fa-shopping-basket text-brandred group-hover:scale-110 transition-transform"></i>
+              Pedir Domicilio Ahora
+            </a>
+
+            <button
+              id="openQuickListBtn"
+              type="button"
+              class="w-full sm:w-auto bg-white hover:bg-slate-50 text-navy border-2 border-navy/15 hover:border-navy/40 px-6 py-4 rounded-2xl font-bold transition-all flex items-center justify-center gap-2.5 shadow-sm"
+            >
+              <i class="fas fa-list-check text-brandred"></i>
+              Armar Lista Rápida
+            </button>
+          </div>
+
+          <!-- Micro-beneficios -->
+          <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-slate-500">
+            <span class="flex items-center gap-1.5"><i class="fas fa-check-circle text-whatsapp"></i> Domicilios Express</span>
+            <span class="flex items-center gap-1.5"><i class="fas fa-check-circle text-whatsapp"></i> Todos los medios de pago</span>
+            <span class="flex items-center gap-1.5"><i class="fas fa-check-circle text-whatsapp"></i> 100% Frescura</span>
+          </div>
         </div>
+
+        <!-- Columna Derecha: Imagen Fachada Principal con composición moderna -->
+        <div class="lg:col-span-6">
+          <div class="relative max-w-xl mx-auto">
+            <!-- Marco decorativo trasero -->
+            <div class="absolute -inset-3 bg-gradient-to-tr from-navy/15 via-transparent to-brandred/15 rounded-[2.8rem] -rotate-2"></div>
+
+            <!-- Contenedor foto fachada -->
+            <div class="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-[8px] border-white bg-slate-200">
+              <img
+                src="Rapitienda (4).jpeg"
+                alt="Fachada Rapitienda Campo Alegre"
+                onerror="this.onerror=null; this.src='https://placehold.co/800x600/0D214F/FFFFFF?text=Fachada+Rapitienda+Campo+Alegre';"
+                class="w-full h-[380px] sm:h-[470px] object-cover"
+              />
+
+              <!-- Overlay degradado inferior sutil -->
+              <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-navy/70 via-navy/20 to-transparent"></div>
+
+              <!-- Tarjeta flotante superior: Express -->
+              <div class="absolute top-4 right-4 glass bg-white/90 px-4 py-2 rounded-2xl shadow-lg border border-white flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-brandred text-white flex items-center justify-center text-sm shadow-sm">
+                  <i class="fas fa-motorcycle"></i>
+                </div>
+                <div class="text-left leading-tight">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Servicio</p>
+                  <p class="text-xs font-extrabold text-navy">Domicilio Express</p>
+                </div>
+              </div>
+
+              <!-- Tarjeta flotante inferior: Dirección -->
+              <div class="absolute bottom-4 left-4 right-4 glass bg-white/95 p-4 rounded-2xl shadow-xl border border-white/80 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-brandred-soft text-brandred flex items-center justify-center shrink-0">
+                    <i class="fas fa-map-marker-alt text-lg"></i>
+                  </div>
+                  <div class="text-left truncate">
+                    <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Encuéntranos en</p>
+                    <p class="text-navy font-bold text-sm truncate">Calle 37 1A-04, Cartago</p>
+                  </div>
+                </div>
+                <a href="#contacto" class="shrink-0 px-3.5 py-2 rounded-xl bg-navy text-white text-xs font-bold hover:bg-brandred transition-colors">
+                  Ver mapa
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </section>
 
-    <section class="bg-navy py-20 px-6 text-white">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row-reverse items-center gap-12">
-            <div class="flex-1 space-y-6">
-                <h2 class="text-4xl font-bold italic">Calidad que puedes ver</h2>
-                <p class="text-blue-100 text-lg leading-relaxed">
-                    En <b>Rapitienda Campo Alegre</b> nos enorgullecemos de mantener nuestros estantes llenos con los productos que tu familia necesita. Frescura garantizada en cada pedido.
-                </p>
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="bg-white/10 p-5 rounded-3xl border border-white/10 text-center">
-                        <h4 class="font-bold text-brand-red text-2xl">100%</h4>
-                        <p class="text-xs uppercase font-bold tracking-widest">Frescura</p>
-                    </div>
-                    <div class="bg-white/10 p-5 rounded-3xl border border-white/10 text-center">
-                        <h4 class="font-bold text-brand-red text-2xl italic">Express</h4>
-                        <p class="text-xs uppercase font-bold tracking-widest">Domicilios</p>
-                    </div>
-                </div>
-            </div>
-            <div class="flex-1 w-full">
-                <img src="Rapitienda (3).jpeg" alt="Pasillos" class="rounded-custom shadow-2xl -rotate-2 hover:rotate-0 transition-transform duration-500 border-8 border-white/20">
-            </div>
+    <!-- ==================== GALERÍA MODERNA CON LIGHTBOX ==================== -->
+    <section id="galeria" class="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-[0.25em] text-brandred mb-2">Conoce el lugar</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy">Nuestra Tienda por Dentro y por Fuera</h2>
         </div>
+        <p class="text-sm text-slate-500 max-w-md">
+          Espacios organizados, pasillos siempre surtidos y la mejor atención en el barrio Campo Alegre. Haz clic en cualquier foto para ampliarla.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Foto 1 -->
+        <button
+          type="button"
+          onclick="openLightbox('Rapitienda (3).jpeg', 'Interior y pasillos surtidos')"
+          class="reveal gallery-card group relative rounded-[2rem] overflow-hidden shadow-soft h-72 sm:h-80 border-4 border-white text-left focus:outline-none focus:ring-4 focus:ring-brandred/30"
+        >
+          <img
+            src="Rapitienda (3).jpeg"
+            alt="Interior Rapitienda Campo Alegre"
+            onerror="this.onerror=null; this.src='https://placehold.co/600x500/0D214F/FFFFFF?text=Interior+Rapitienda';"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+          <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between text-white">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-red-300">Surtido completo</span>
+              <h3 class="font-bold text-lg">Interior y Pasillos</h3>
+            </div>
+            <span class="w-9 h-9 rounded-full bg-white/20 glass flex items-center justify-center group-hover:bg-brandred transition-colors">
+              <i class="fas fa-expand-alt text-xs"></i>
+            </span>
+          </div>
+        </button>
+
+        <!-- Foto 2 -->
+        <button
+          type="button"
+          onclick="openLightbox('Rapitienda (2).jpeg', 'Atención y servicio en la noche')"
+          class="reveal gallery-card group relative rounded-[2rem] overflow-hidden shadow-soft h-72 sm:h-80 border-4 border-white text-left focus:outline-none focus:ring-4 focus:ring-brandred/30"
+        >
+          <img
+            src="Rapitienda (2).jpeg"
+            alt="Rapitienda de noche"
+            onerror="this.onerror=null; this.src='https://placehold.co/600x500/081533/FFFFFF?text=Servicio+Nocturno';"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+          <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between text-white">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-red-300">Siempre listos</span>
+              <h3 class="font-bold text-lg">Vista Nocturna</h3>
+            </div>
+            <span class="w-9 h-9 rounded-full bg-white/20 glass flex items-center justify-center group-hover:bg-brandred transition-colors">
+              <i class="fas fa-expand-alt text-xs"></i>
+            </span>
+          </div>
+        </button>
+
+        <!-- Foto 3 -->
+        <button
+          type="button"
+          onclick="openLightbox('Rapitienda (1).jpeg', 'Fachada en Campo Alegre, Cartago')"
+          class="reveal gallery-card group relative rounded-[2rem] overflow-hidden shadow-soft h-72 sm:h-80 border-4 border-white text-left focus:outline-none focus:ring-4 focus:ring-brandred/30"
+        >
+          <img
+            src="Rapitienda (1).jpeg"
+            alt="Fachada Rapitienda"
+            onerror="this.onerror=null; this.src='https://placehold.co/600x500/E32626/FFFFFF?text=Fachada+Campo+Alegre';"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+          <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between text-white">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-red-300">Calle 37 1A-04</span>
+              <h3 class="font-bold text-lg">Nuestra Fachada</h3>
+            </div>
+            <span class="w-9 h-9 rounded-full bg-white/20 glass flex items-center justify-center group-hover:bg-brandred transition-colors">
+              <i class="fas fa-expand-alt text-xs"></i>
+            </span>
+          </div>
+        </button>
+      </div>
     </section>
 
-    <section class="py-14 bg-white border-b border-gray-100">
-        <div class="max-w-5xl mx-auto px-6 text-center">
-            <h3 class="text-gray-400 font-bold uppercase text-xs tracking-[0.3em] mb-10">Aceptamos todos los medios de pago</h3>
-            
-            <div class="flex flex-wrap justify-center items-end gap-6 md:gap-10">
-                
-                <div class="group flex flex-col items-center gap-3 w-24">
-                    <div class="w-20 h-20 bg-gray-50 rounded-2xl flex items-center justify-center p-3 shadow-sm group-hover:shadow-lg group-hover:-translate-y-2 group-hover:border-green-200 transition-all duration-300 border border-gray-100">
-                        <i class="fas fa-money-bill-wave text-4xl text-green-600 grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"></i>
-                    </div>
-                    <span class="text-[10px] font-bold text-navy tracking-wider">EFECTIVO</span>
-                </div>
+    <!-- ==================== SECCIÓN CALIDAD (CORPORATIVO NAVY) ==================== -->
+    <section id="calidad" class="relative bg-navy bg-dot-pattern-light py-20 sm:py-28 px-4 sm:px-6 text-white overflow-hidden">
+      <!-- Luces ambientales en colores de marca -->
+      <div class="pointer-events-none absolute top-0 right-0 w-96 h-96 bg-brandred/20 blur-3xl rounded-full translate-x-1/3 -translate-y-1/3"></div>
+      <div class="pointer-events-none absolute bottom-0 left-0 w-80 h-80 bg-blue-500/15 blur-3xl rounded-full -translate-x-1/3 translate-y-1/3"></div>
 
-                <div class="group flex flex-col items-center gap-3 w-24">
-                    <div class="w-20 h-20 bg-gray-50 rounded-2xl flex items-center justify-center p-3 shadow-sm group-hover:shadow-lg group-hover:-translate-y-2 group-hover:border-purple-200 transition-all duration-300 border border-gray-100">
-                        <img src="NEQUI.png" alt="Nequi" class="w-full h-full object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300">
-                    </div>
-                    <span class="text-[10px] font-bold text-navy tracking-wider">NEQUI</span>
-                </div>
-
-                <div class="group flex flex-col items-center gap-3 w-24">
-                    <div class="w-20 h-20 bg-gray-50 rounded-2xl flex items-center justify-center p-3 shadow-sm group-hover:shadow-lg group-hover:-translate-y-2 group-hover:border-red-200 transition-all duration-300 border border-gray-100">
-                        <img src="DAVIPLATA.jpg" alt="Daviplata" class="w-full h-full object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300">
-                    </div>
-                    <span class="text-[10px] font-bold text-navy tracking-wider">DAVIPLATA</span>
-                </div>
-
-                <div class="group flex flex-col items-center gap-3 w-24">
-                    <div class="w-20 h-20 bg-gray-50 rounded-2xl flex items-center justify-center p-3 shadow-sm group-hover:shadow-lg group-hover:-translate-y-2 group-hover:border-blue-200 transition-all duration-300 border border-gray-100">
-                        <i class="fas fa-credit-card text-4xl text-blue-600 grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"></i>
-                    </div>
-                    <span class="text-[10px] font-bold text-navy tracking-wider">TARJETAS</span>
-                </div>
-
-                <div class="group flex flex-col items-center gap-3 w-28">
-                    <div class="w-24 h-20 bg-gray-50 rounded-2xl flex items-center justify-center p-3 shadow-sm group-hover:shadow-lg group-hover:-translate-y-2 group-hover:border-yellow-200 transition-all duration-300 border border-gray-100">
-                        <img src="PAC BANCOLOMBIA.webp" alt="PAC Bancolombia" class="w-full h-full object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300">
-                    </div>
-                    <span class="text-[10px] font-bold text-navy tracking-wider text-center leading-tight">PAC<br>BANCOLOMBIA</span>
-                </div>
-
-            </div>
+      <div class="max-w-7xl mx-auto relative z-10 grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Imagen izquierda -->
+        <div class="lg:col-span-6 reveal">
+          <div class="relative group">
+            <div class="absolute -inset-2 bg-gradient-to-tr from-brandred/40 to-blue-400/20 rounded-[2.6rem] blur-md opacity-70 group-hover:opacity-100 transition-opacity"></div>
+            <img
+              src="Rapitienda (3).jpeg"
+              alt="Pasillos Rapitienda Campo Alegre"
+              onerror="this.onerror=null; this.src='https://placehold.co/800x600/163375/FFFFFF?text=Pasillos+Surtidos';"
+              class="relative w-full h-[340px] sm:h-[420px] object-cover rounded-[2.3rem] shadow-2xl border-4 border-white/15 transform -rotate-1 group-hover:rotate-0 transition-transform duration-500"
+            />
+          </div>
         </div>
+
+        <!-- Texto y métricas derecha -->
+        <div class="lg:col-span-6 space-y-6 reveal">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold uppercase tracking-widest text-red-300">
+            <i class="fas fa-award text-brandred"></i> Compromiso con tu familia
+          </div>
+
+          <h2 class="text-3xl sm:text-5xl font-extrabold italic leading-tight">
+            Calidad que puedes ver
+          </h2>
+
+          <p class="text-blue-100/90 text-base sm:text-lg leading-relaxed">
+            En <strong class="text-white">Rapitienda Campo Alegre</strong> nos enorgullecemos de mantener nuestros estantes llenos con los productos que tu familia necesita. Frescura garantizada en cada pedido.
+          </p>
+
+          <!-- Tarjetas Bento de métricas originales -->
+          <div class="grid grid-cols-2 gap-4 pt-2">
+            <div class="bg-white/10 glass p-6 rounded-3xl border border-white/15 hover:border-brandred/60 transition-colors">
+              <div class="w-11 h-11 rounded-2xl bg-brandred/20 text-brandred flex items-center justify-center mb-3">
+                <i class="fas fa-leaf text-xl"></i>
+              </div>
+              <h4 class="font-extrabold text-brandred text-3xl">100%</h4>
+              <p class="text-xs uppercase font-bold tracking-widest text-blue-100 mt-1">Frescura</p>
+            </div>
+
+            <div class="bg-white/10 glass p-6 rounded-3xl border border-white/15 hover:border-brandred/60 transition-colors">
+              <div class="w-11 h-11 rounded-2xl bg-whatsapp/20 text-whatsapp flex items-center justify-center mb-3">
+                <i class="fas fa-bolt text-xl"></i>
+              </div>
+              <h4 class="font-extrabold text-white text-3xl italic">Express</h4>
+              <p class="text-xs uppercase font-bold tracking-widest text-blue-100 mt-1">Domicilios</p>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <a
+              href="https://wa.me/573225713087?text=Hola%20👋,%20quiero%20hacer%20un%20pedido%20a%20domicilio.%0A%0AEnseguida%20les%20envío%20mi%20lista%20de%20productos%20😊%0A%0A¿Me%20confirman%20disponibilidad,%20por%20favor?"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-brandred hover:bg-brandred-dark text-white font-bold shadow-red-glow transition-all hover:-translate-y-0.5"
+            >
+              <i class="fab fa-whatsapp text-xl"></i>
+              Haz tu pedido por WhatsApp
+            </a>
+          </div>
+        </div>
+
+      </div>
     </section>
 
-    <section id="contacto" class="py-20 px-6 bg-gray-50">
-        <div class="max-w-6xl mx-auto">
-            <div class="grid md:grid-cols-2 gap-12 items-center bg-white p-8 md:p-12 rounded-[3rem] shadow-xl border border-gray-100">
-                <div class="space-y-8">
-                    <div>
-                        <h2 class="text-4xl font-extrabold text-navy mb-2 italic">Visítanos</h2>
-                        <div class="h-1.5 w-20 bg-brand-red rounded-full"></div>
-                    </div>
-                    <div class="space-y-6">
-                        <div class="flex items-start gap-5">
-                            <div class="bg-red-50 p-4 rounded-2xl"><i class="fas fa-map-marked-alt text-brand-red text-2xl"></i></div>
-                            <div>
-                                <h4 class="font-bold text-lg">Dirección</h4>
-                                <p class="text-gray-600 italic">Calle 37 1A-04, Campo Alegre<br>Cartago, Valle del Cauca</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-5">
-                            <div class="bg-green-50 p-4 rounded-2xl"><i class="fas fa-phone-volume text-whatsapp text-2xl"></i></div>
-                            <div>
-                                <h4 class="font-bold text-lg">WhatsApp / Celular</h4>
-                                <p class="text-gray-600 font-bold text-xl">322 571 3087</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="h-[400px] rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3974.72266710499!2d-75.9084725!3d4.7485306!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e38699709d737d1%3A0x6d0ca1f9db364102!2sRapitienda%20Campo%20Alegre!5e0!3m2!1ses!2sco!4v1710000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-                </div>
+    <!-- ==================== MEDIOS DE PAGO ==================== -->
+    <section id="pagos" class="py-16 sm:py-20 bg-white border-b border-slate-200/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center reveal">
+        <span class="text-brandred font-bold uppercase text-xs tracking-[0.25em]">Facilidad total</span>
+        <h3 class="text-navy font-extrabold text-2xl sm:text-3xl mt-2 mb-3">Aceptamos todos los medios de pago</h3>
+        <p class="text-slate-500 text-sm mb-10 max-w-lg mx-auto">Paga cómodamente en tienda o al recibir tu domicilio con el método que prefieras.</p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 sm:gap-6 max-w-4xl mx-auto">
+          
+          <!-- Efectivo -->
+          <div class="group bg-slate-50 hover:bg-white rounded-3xl p-5 border border-slate-200/70 hover:border-green-300 shadow-sm hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 flex flex-col items-center justify-center gap-3">
+            <div class="w-16 h-16 rounded-2xl bg-green-50 flex items-center justify-center">
+              <i class="fas fa-money-bill-wave text-3xl text-green-600 group-hover:scale-110 transition-transform"></i>
             </div>
+            <span class="text-xs font-extrabold text-navy tracking-wider">EFECTIVO</span>
+          </div>
+
+          <!-- Nequi -->
+          <div class="group bg-slate-50 hover:bg-white rounded-3xl p-5 border border-slate-200/70 hover:border-purple-300 shadow-sm hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 flex flex-col items-center justify-center gap-3">
+            <div class="w-16 h-16 rounded-2xl bg-white p-2.5 flex items-center justify-center shadow-sm">
+              <img
+                src="NEQUI.png"
+                alt="Nequi"
+                onerror="this.onerror=null; this.src='https://placehold.co/100x100/200020/FFFFFF?text=Nequi';"
+                class="w-full h-full object-contain group-hover:scale-110 transition-transform"
+              />
+            </div>
+            <span class="text-xs font-extrabold text-navy tracking-wider">NEQUI</span>
+          </div>
+
+          <!-- Daviplata -->
+          <div class="group bg-slate-50 hover:bg-white rounded-3xl p-5 border border-slate-200/70 hover:border-red-300 shadow-sm hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 flex flex-col items-center justify-center gap-3">
+            <div class="w-16 h-16 rounded-2xl bg-white p-2.5 flex items-center justify-center shadow-sm">
+              <img
+                src="DAVIPLATA.jpg"
+                alt="Daviplata"
+                onerror="this.onerror=null; this.src='https://placehold.co/100x100/E32626/FFFFFF?text=Davi';"
+                class="w-full h-full object-contain group-hover:scale-110 transition-transform"
+              />
+            </div>
+            <span class="text-xs font-extrabold text-navy tracking-wider">DAVIPLATA</span>
+          </div>
+
+          <!-- Tarjetas -->
+          <div class="group bg-slate-50 hover:bg-white rounded-3xl p-5 border border-slate-200/70 hover:border-blue-300 shadow-sm hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 flex flex-col items-center justify-center gap-3">
+            <div class="w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center">
+              <i class="fas fa-credit-card text-3xl text-blue-600 group-hover:scale-110 transition-transform"></i>
+            </div>
+            <span class="text-xs font-extrabold text-navy tracking-wider">TARJETAS</span>
+          </div>
+
+          <!-- PAC Bancolombia -->
+          <div class="col-span-2 sm:col-span-1 group bg-slate-50 hover:bg-white rounded-3xl p-5 border border-slate-200/70 hover:border-yellow-400 shadow-sm hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 flex flex-col items-center justify-center gap-3">
+            <div class="w-20 h-16 rounded-2xl bg-white p-2 flex items-center justify-center shadow-sm">
+              <img
+                src="PAC BANCOLOMBIA.webp"
+                alt="PAC Bancolombia"
+                onerror="this.onerror=null; this.src='https://placehold.co/120x80/FDDA24/0D214F?text=PAC';"
+                class="w-full h-full object-contain group-hover:scale-110 transition-transform"
+              />
+            </div>
+            <span class="text-[11px] font-extrabold text-navy tracking-wider leading-tight">PAC<br/>BANCOLOMBIA</span>
+          </div>
+
         </div>
+      </div>
     </section>
 
-    <footer class="py-16 px-6 text-center">
-        <div class="max-w-4xl mx-auto space-y-8">
-            <img src="logo.jpg" alt="Logo" class="w-24 h-24 mx-auto rounded-full shadow-lg border-2 border-white">
-            <div class="pt-8 border-t border-gray-200 text-gray-400 text-xs tracking-widest font-bold uppercase">
-                <p>© 2026 Rapitienda Campo Alegre - Calidad y Rapidez</p>
+    <!-- ==================== VISÍTANOS / CONTACTO ==================== -->
+    <section id="contacto" class="py-16 sm:py-24 px-4 sm:px-6 bg-slate-50">
+      <div class="max-w-6xl mx-auto reveal">
+        <div class="grid lg:grid-cols-12 gap-8 items-stretch bg-white p-6 sm:p-10 rounded-[2.5rem] shadow-soft border border-slate-200/70">
+          
+          <!-- Información de contacto -->
+          <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+            <div class="space-y-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-brandred">Ubicación</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-1 italic">Visítanos</h2>
+                <div class="h-1.5 w-16 bg-brandred rounded-full mt-3"></div>
+              </div>
+
+              <div class="space-y-5">
+                <!-- Dirección -->
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                  <div class="w-12 h-12 rounded-2xl bg-brandred-soft text-brandred flex items-center justify-center shrink-0">
+                    <i class="fas fa-map-marked-alt text-xl"></i>
+                  </div>
+                  <div class="flex-1">
+                    <h4 class="font-bold text-navy">Dirección</h4>
+                    <p class="text-slate-600 text-sm italic mt-0.5">
+                      Calle 37 1A-04, Campo Alegre<br />
+                      Cartago, Valle del Cauca
+                    </p>
+                    <button id="copyAddressBtn" type="button" class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-brandred hover:underline">
+                      <i class="far fa-copy"></i> Copiar dirección
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Teléfono / WhatsApp -->
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                  <div class="w-12 h-12 rounded-2xl bg-green-50 text-whatsapp flex items-center justify-center shrink-0">
+                    <i class="fas fa-phone-volume text-xl"></i>
+                  </div>
+                  <div class="flex-1">
+                    <h4 class="font-bold text-navy">WhatsApp / Celular</h4>
+                    <p class="text-navy font-extrabold text-xl mt-0.5 tracking-tight">322 571 3087</p>
+                    <div class="flex items-center gap-3 mt-2 text-xs font-bold">
+                      <a href="tel:+573225713087" class="text-navy hover:text-brandred transition-colors">
+                        <i class="fas fa-phone-alt mr-1"></i>Llamar
+                      </a>
+                      <span class="text-slate-300">|</span>
+                      <a
+                        href="https://wa.me/573225713087?text=Hola%20👋,%20tengo%20una%20consulta.%0A¿Me%20pueden%20ayudar?"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-whatsapp-dark hover:underline"
+                      >
+                        <i class="fab fa-whatsapp mr-1"></i>Escribir ahora
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-        </div>
-    </footer>
 
-    <a href="https://wa.me/573225713087?text=Hola%20👋,%20tengo%20una%20consulta.%0A¿Me%20pueden%20ayudar?" target="_blank" class="fixed bottom-8 left-8 z-50 flex flex-col items-center">
-        <span class="bg-white text-navy font-bold text-[10px] py-1 px-3 rounded-full mb-2 shadow-md uppercase tracking-tighter border border-gray-100">¿Qué necesitas hoy?</span>
-        <div class="btn-whatsapp-float bg-whatsapp p-3 rounded-full shadow-2xl border-4 border-white">
-            <img src="logo whatsapp.png" alt="WhatsApp" class="w-12 h-12 object-contain">
-        </div>
-    </a>
+            <!-- Botón abrir Google Maps -->
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Rapitienda+Campo+Alegre+Calle+37+1A-04+Cartago+Valle"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full py-4 px-6 rounded-2xl bg-navy hover:bg-navy-dark text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-md transition-all"
+            >
+              <i class="fas fa-directions text-brandred text-base"></i>
+              Cómo llegar en Google Maps
+            </a>
+          </div>
 
+          <!-- Mapa Google Maps exacto del negocio -->
+          <div class="lg:col-span-7 min-h-[360px] sm:min-h-[420px] rounded-[2rem] overflow-hidden shadow-lg border-4 border-slate-100 bg-slate-100">
+            <iframe
+              title="Ubicación Rapitienda Campo Alegre en Cartago"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3974.72266710499!2d-75.9084725!3d4.7485306!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e38699709d737d1%3A0x6d0ca1f9db364102!2sRapitienda%20Campo%20Alegre!5e0!3m2!1ses!2sco!4v1710000000000"
+              class="w-full h-full min-h-[360px] sm:min-h-[420px] border-0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-navy text-white py-14 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto flex flex-col items-center text-center space-y-6">
+      <img
+        src="logo.jpg"
+        alt="Logo Rapitienda Campo Alegre"
+        onerror="this.onerror=null; this.src='https://placehold.co/120x120/FFFFFF/0D214F?text=RCA';"
+        class="w-20 h-20 rounded-full object-cover shadow-xl ring-4 ring-white/15"
+      />
+      <div>
+        <h3 class="font-extrabold text-xl tracking-tight">Rapitienda Campo Alegre</h3>
+        <p class="text-blue-200 text-sm mt-1">Calle 37 1A-04, Campo Alegre · Cartago, Valle del Cauca</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-5 text-xs font-semibold text-blue-200">
+        <a href="#inicio" class="hover:text-white transition-colors">Inicio</a>
+        <a href="#galeria" class="hover:text-white transition-colors">Nuestra Tienda</a>
+        <a href="#calidad" class="hover:text-white transition-colors">Calidad</a>
+        <a href="#pagos" class="hover:text-white transition-colors">Medios de Pago</a>
+        <a href="#contacto" class="hover:text-white transition-colors">Visítanos</a>
+      </div>
+      <div class="w-full pt-6 border-t border-white/10 text-blue-200/70 text-xs tracking-widest font-bold uppercase">
+        <p>© 2026 Rapitienda Campo Alegre - Calidad y Rapidez</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BOTÓN FLOTANTE DE WHATSAPP ==================== -->
+  <a
+    href="https://wa.me/573225713087?text=Hola%20👋,%20tengo%20una%20consulta.%0A¿Me%20pueden%20ayudar?"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Escribir por WhatsApp a Rapitienda Campo Alegre"
+    class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 flex flex-col items-end group"
+  >
+    <span class="bg-white text-navy font-bold text-[11px] py-1.5 px-3.5 rounded-full mb-2 shadow-lg border border-slate-100 group-hover:bg-navy group-hover:text-white transition-colors">
+      ¿Qué necesitas hoy?
+    </span>
+    <div class="btn-whatsapp-float bg-whatsapp p-3 rounded-full shadow-2xl border-4 border-white flex items-center justify-center">
+      <img
+        src="logo whatsapp.png"
+        alt="WhatsApp"
+        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+        class="w-10 h-10 sm:w-11 sm:h-11 object-contain"
+      />
+      <i class="fab fa-whatsapp text-white text-3xl hidden px-1"></i>
+    </div>
+  </a>
+
+  <!-- ==================== MODAL: ARMAR LISTA RÁPIDA DE PEDIDO ==================== -->
+  <div id="quickListModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="quickListBackdrop" class="absolute inset-0 bg-navy-dark/70 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-100">
+      <!-- Header modal -->
+      <div class="bg-navy text-white px-6 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-brandred flex items-center justify-center">
+            <i class="fas fa-shopping-basket"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg leading-tight">Arma tu lista de pedido</h3>
+            <p class="text-xs text-blue-200">Te lo llevamos a domicilio en Cartago</p>
+          </div>
+        </div>
+        <button id="closeQuickListBtn" type="button" aria-label="Cerrar" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- Cuerpo modal -->
+      <div class="p-6 space-y-4">
+        <div>
+          <label for="orderItemsInput" class="block text-xs font-bold uppercase tracking-wider text-navy mb-2">
+            ¿Qué productos necesitas?
+          </label>
+          <textarea
+            id="orderItemsInput"
+            rows="4"
+            placeholder="Ejemplo:&#10;- 1 libra de arroz&#10;- 1 leche entera&#10;- 1 paquete de arepas&#10;- 1 gaseosa familiar"
+            class="w-full rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-navy focus:ring-2 focus:ring-navy/10 p-4 text-sm outline-none transition-all resize-none"
+          ></textarea>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="orderAddressInput" class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5">
+              Tu dirección (opcional)
+            </label>
+            <input
+              id="orderAddressInput"
+              type="text"
+              placeholder="Barrio / Dirección"
+              class="w-full rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-navy px-3.5 py-2.5 text-sm outline-none"
+            />
+          </div>
+          <div>
+            <label for="orderPaymentInput" class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5">
+              Medio de pago
+            </label>
+            <select
+              id="orderPaymentInput"
+              class="w-full rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-navy px-3.5 py-2.5 text-sm outline-none font-medium text-navy"
+            >
+              <option value="Efectivo">Efectivo</option>
+              <option value="Nequi">Nequi</option>
+              <option value="Daviplata">Daviplata</option>
+              <option value="Tarjeta">Tarjeta</option>
+              <option value="PAC Bancolombia">PAC Bancolombia</option>
+            </select>
+          </div>
+        </div>
+
+        <button
+          id="sendQuickListBtn"
+          type="button"
+          class="w-full py-4 rounded-2xl bg-whatsapp hover:bg-whatsapp-dark text-white font-bold shadow-lg flex items-center justify-center gap-2.5 transition-all"
+        >
+          <i class="fab fa-whatsapp text-xl"></i>
+          Enviar lista por WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX GALERÍA ==================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="lightboxBackdrop" class="absolute inset-0 bg-navy-dark/85 backdrop-blur-md"></div>
+    <div class="relative max-w-4xl w-full flex flex-col items-center">
+      <button
+        id="closeLightboxBtn"
+        type="button"
+        aria-label="Cerrar imagen"
+        class="self-end mb-3 w-11 h-11 rounded-full bg-white/15 hover:bg-brandred text-white flex items-center justify-center transition-colors"
+      >
+        <i class="fas fa-times text-lg"></i>
+      </button>
+      <img id="lightboxImg" src="" alt="Vista ampliada" class="max-h-[78vh] w-auto rounded-3xl shadow-2xl border-4 border-white/20 object-contain" />
+      <p id="lightboxCaption" class="mt-4 text-white font-semibold text-sm sm:text-base text-center"></p>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="px-5 py-3 rounded-2xl bg-navy text-white text-sm font-semibold shadow-2xl flex items-center gap-2.5 border border-white/10">
+      <i class="fas fa-check-circle text-whatsapp"></i>
+      <span id="toastMessage">Dirección copiada</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT INTERACTIVO ==================== -->
+  <script>
+    const WHATSAPP_PHONE = '573225713087';
+
+    // Toast reutilizable (sin alert)
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // Copiar dirección al portapapeles de forma compatible con iframes
+    function copyAddress() {
+      const address = 'Calle 37 1A-04, Campo Alegre, Cartago, Valle del Cauca';
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = address;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast('Dirección copiada al portapapeles');
+      } catch (err) {
+        showToast('Calle 37 1A-04, Campo Alegre');
+      }
+    }
+
+    // Lightbox de galería
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    window.openLightbox = function(src, caption) {
+      lightboxImg.src = src;
+      lightboxCaption.textContent = caption;
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    };
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // Modal Lista Rápida de Pedido
+    const quickListModal = document.getElementById('quickListModal');
+    function toggleQuickList(open) {
+      quickListModal.classList.toggle('hidden', !open);
+      quickListModal.classList.toggle('flex', open);
+      document.body.classList.toggle('overflow-hidden', open);
+    }
+
+    function sendQuickListWhatsApp() {
+      const items = document.getElementById('orderItemsInput').value.trim();
+      const address = document.getElementById('orderAddressInput').value.trim();
+      const payment = document.getElementById('orderPaymentInput').value;
+
+      if (!items) {
+        showToast('Escribe al menos un producto en tu lista');
+        document.getElementById('orderItemsInput').focus();
+        return;
+      }
+
+      let message = 'Hola 👋, quiero hacer un pedido a domicilio en *Rapitienda Campo Alegre*:\n\n';
+      message += '*Mi lista de productos:*\n' + items + '\n\n';
+      if (address) {
+        message += '*Dirección:* ' + address + '\n';
+      }
+      message += '*Medio de pago:* ' + payment + '\n\n';
+      message += '¿Me confirman disponibilidad, por favor? 😊';
+
+      const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      toggleQuickList(false);
+      showToast('Abriendo WhatsApp con tu lista...');
+    }
+
+    // Animaciones de entrada al hacer scroll
+    function initReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initReveal();
+
+      // Menú móvil
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Eventos Modal Lista Rápida
+      document.getElementById('openQuickListBtn').addEventListener('click', () => toggleQuickList(true));
+      document.getElementById('closeQuickListBtn').addEventListener('click', () => toggleQuickList(false));
+      document.getElementById('quickListBackdrop').addEventListener('click', () => toggleQuickList(false));
+      document.getElementById('sendQuickListBtn').addEventListener('click', sendQuickListWhatsApp);
+
+      // Eventos Lightbox
+      document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+      document.getElementById('lightboxBackdrop').addEventListener('click', closeLightbox);
+
+      // Copiar dirección
+      document.getElementById('copyAddressBtn').addEventListener('click', copyAddress);
+
+      // Cerrar modales con tecla Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          toggleQuickList(false);
+        }
+      });
+    });
+  </script>
 </body>
 </html>
