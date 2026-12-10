@@ -3,11 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rapitienda Campo Alegre | Cartago, Valle</title>
-  <meta name="description" content="Rapitienda Campo Alegre en Cartago, Valle del Cauca. Tu mercado completo en Calle 37 1A-04 con frescura, variedad y domicilios express." />
+  <title>Rapitienda Campo Alegre | Domicilios en Cartago, Valle</title>
+  <meta name="description" content="Tu mercado completo en Campo Alegre, Cartago (Calle 37 1A-04). Domicilios express de 7:00 a.m. a 10:00 p.m., frescura garantizada y corresponsal PAC Bancolombia." />
+  <meta name="theme-color" content="#0D214F" />
+
+  <!-- ==================== OPEN GRAPH / VISTA PREVIA WHATSAPP & REDES ==================== -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rapitienda Campo Alegre" />
+  <meta property="og:title" content="Rapitienda Campo Alegre - Domicilios en Cartago" />
+  <meta property="og:description" content="Mercado completo, frescura garantizada, domicilios express (7:00 a.m. a 10:00 p.m.) y corresponsal PAC Bancolombia sin filas en Calle 37 1A-04." />
+  <meta property="og:url" content="https://rapitienda.github.io/web/" />
+  <meta property="og:image" content="https://rapitienda.github.io/web/Rapitienda%20(4).jpeg" />
+  <meta property="og:image:alt" content="Fachada Rapitienda Campo Alegre en Cartago, Valle" />
+  <meta property="og:locale" content="es_CO" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rapitienda Campo Alegre - Domicilios en Cartago" />
+  <meta name="twitter:description" content="Haz tu lista en segundos y pide a domicilio en Campo Alegre, Cartago. Efectivo, Nequi y PAC Bancolombia." />
+  <meta name="twitter:image" content="https://rapitienda.github.io/web/Rapitienda%20(4).jpeg" />
 
   <!-- Favicon original -->
   <link rel="icon" type="image/png" href="logo.jpg" />
+  <link rel="apple-touch-icon" href="logo.jpg" />
 
   <!-- Tipografía Poppins (identidad original) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,6 +53,9 @@
             whatsapp: {
               DEFAULT: '#25D366',
               dark: '#1EBE5D',
+            },
+            bancolombia: {
+              yellow: '#FDDA24',
             }
           },
           boxShadow: {
@@ -57,7 +76,7 @@
       font-family: 'Poppins', sans-serif;
     }
 
-    /* Glassmorphism para barra de navegación y tarjetas flotantes */
+    /* Glassmorphism */
     .glass {
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -91,7 +110,7 @@
       transform: translateY(0);
     }
 
-    /* Patrón sutil de puntos para fondo hero y sección navy */
+    /* Patrón sutil de puntos */
     .bg-dot-pattern {
       background-image: radial-gradient(rgba(13, 33, 79, 0.08) 1px, transparent 1px);
       background-size: 24px 24px;
@@ -99,6 +118,16 @@
     .bg-dot-pattern-light {
       background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
       background-size: 26px 26px;
+    }
+
+    /* Rebote sutil al pulsar un chip rápido */
+    @keyframes chip-pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+    .chip-pop {
+      animation: chip-pop 0.22s ease-out;
     }
   </style>
 </head>
@@ -118,7 +147,7 @@
             onerror="this.onerror=null; this.src='https://placehold.co/100x100/0D214F/FFFFFF?text=RCA';"
             class="w-11 h-11 object-cover rounded-full ring-2 ring-navy/10 group-hover:ring-brandred transition-all shadow-sm"
           />
-          <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-whatsapp border-2 border-white rounded-full"></span>
+          <span id="navStatusDot" class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-whatsapp border-2 border-white rounded-full" title="Estado de la tienda"></span>
         </div>
         <div class="leading-tight">
           <span class="block font-extrabold text-sm sm:text-base tracking-tight text-navy uppercase">Rapitienda</span>
@@ -128,19 +157,22 @@
 
       <!-- Enlaces de navegación (Desktop) -->
       <div class="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-600">
-        <a href="#inicio" class="px-3.5 py-2 rounded-xl hover:bg-slate-100 hover:text-navy transition-colors">Inicio</a>
-        <a href="#galeria" class="px-3.5 py-2 rounded-xl hover:bg-slate-100 hover:text-navy transition-colors">Nuestra Tienda</a>
-        <a href="#calidad" class="px-3.5 py-2 rounded-xl hover:bg-slate-100 hover:text-navy transition-colors">Calidad</a>
-        <a href="#pagos" class="px-3.5 py-2 rounded-xl hover:bg-slate-100 hover:text-navy transition-colors">Medios de Pago</a>
-        <a href="#contacto" class="px-3.5 py-2 rounded-xl hover:bg-slate-100 hover:text-navy transition-colors">Visítanos</a>
+        <a href="#inicio" class="px-3 py-2 rounded-xl hover:bg-slate-100 hover:text-navy transition-colors">Inicio</a>
+        <a href="#galeria" class="px-3 py-2 rounded-xl hover:bg-slate-100 hover:text-navy transition-colors">Tienda</a>
+        <a href="#calidad" class="px-3 py-2 rounded-xl hover:bg-slate-100 hover:text-navy transition-colors">Calidad</a>
+        <a href="#pac" class="px-3 py-2 rounded-xl hover:bg-amber-50 hover:text-navy transition-colors flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-yellow-400"></span>
+          PAC Bancolombia
+        </a>
+        <a href="#pagos" class="px-3 py-2 rounded-xl hover:bg-slate-100 hover:text-navy transition-colors">Pagos</a>
+        <a href="#contacto" class="px-3 py-2 rounded-xl hover:bg-slate-100 hover:text-navy transition-colors">Visítanos</a>
       </div>
 
       <!-- Acciones derecha -->
       <div class="flex items-center gap-2">
-        <a
-          href="https://wa.me/573225713087?text=Hola%20👋,%20quiero%20hacer%20un%20pedido%20a%20domicilio.%0A%0AEnseguida%20les%20envío%20mi%20lista%20de%20productos%20😊%0A%0A¿Me%20confirman%20disponibilidad,%20por%20favor?"
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          type="button"
+          onclick="toggleQuickList(true)"
           class="bg-whatsapp hover:bg-whatsapp-dark text-white px-4 sm:px-5 py-2.5 rounded-xl font-bold transition-all flex items-center gap-2 shadow-md hover:shadow-lg hover:-translate-y-0.5 text-xs sm:text-sm"
         >
           <img
@@ -151,7 +183,7 @@
           />
           <i class="fab fa-whatsapp text-lg hidden"></i>
           <span>Pedir Domicilio</span>
-        </a>
+        </button>
 
         <!-- Botón Menú Móvil -->
         <button id="mobileMenuBtn" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl bg-slate-100 text-navy hover:bg-slate-200 transition-colors">
@@ -166,6 +198,10 @@
         <a href="#inicio" class="mobile-link px-4 py-3 rounded-xl hover:bg-slate-100">Inicio</a>
         <a href="#galeria" class="mobile-link px-4 py-3 rounded-xl hover:bg-slate-100">Nuestra Tienda</a>
         <a href="#calidad" class="mobile-link px-4 py-3 rounded-xl hover:bg-slate-100">Calidad</a>
+        <a href="#pac" class="mobile-link px-4 py-3 rounded-xl bg-amber-50/80 text-navy flex items-center justify-between">
+          <span>🏦 PAC Bancolombia</span>
+          <span class="text-[10px] font-extrabold uppercase bg-bancolombia-yellow px-2 py-0.5 rounded-md">Trámites</span>
+        </a>
         <a href="#pagos" class="mobile-link px-4 py-3 rounded-xl hover:bg-slate-100">Medios de Pago</a>
         <a href="#contacto" class="mobile-link px-4 py-3 rounded-xl hover:bg-slate-100">Visítanos</a>
         <a href="tel:+573225713087" class="mt-2 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-navy text-white font-bold">
@@ -187,25 +223,29 @@
         <!-- Columna Izquierda: Identidad + Copy + CTAs -->
         <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
           
-          <!-- Logo principal + Badge de estado -->
+          <!-- Logo principal + Indicador de Horario Inteligente en Tiempo Real -->
           <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
             <img
               src="logo.jpg"
               alt="Logo Principal Rapitienda Campo Alegre"
               onerror="this.onerror=null; this.src='https://placehold.co/160x160/0D214F/FFFFFF?text=RCA';"
-              class="w-24 h-24 sm:w-28 sm:h-28 object-cover rounded-full shadow-xl ring-4 ring-white border border-slate-100"
+              class="w-24 h-24 sm:w-28 sm:h-28 object-cover rounded-full shadow-xl ring-4 ring-white border border-slate-100 shrink-0"
             />
             <div class="space-y-2">
-              <div class="inline-flex items-center gap-2 bg-brandred-soft border border-red-200/80 text-brandred px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm">
-                <span class="relative flex h-2.5 w-2.5">
-                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brandred"></span>
+              <!-- Badge dinámico controlado por JS según hora de Colombia (7:00 a.m. - 10:00 p.m.) -->
+              <div
+                id="storeStatusBadge"
+                class="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-2 rounded-2xl text-xs font-bold tracking-wide shadow-sm text-left"
+              >
+                <span class="relative flex h-2.5 w-2.5 shrink-0">
+                  <span id="storeStatusPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span id="storeStatusDot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-600"></span>
                 </span>
-                Abierto para atenderte
+                <span id="storeStatusText">Abierto ahora · Domicilios activos hasta las 10:00 p.m.</span>
               </div>
               <p class="text-xs font-semibold text-slate-500 flex items-center justify-center lg:justify-start gap-1.5">
-                <i class="fas fa-map-marker-alt text-brandred"></i>
-                Campo Alegre · Cartago, Valle
+                <i class="fas fa-clock text-navy"></i>
+                Horario diario: 7:00 a.m. a 10:00 p.m. · Campo Alegre
               </p>
             </div>
           </div>
@@ -221,40 +261,40 @@
 
           <!-- Descripción -->
           <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
-            Ubicados en el corazón de <strong class="text-navy">Campo Alegre</strong>. Ofrecemos frescura, variedad y el mejor servicio a domicilio de la zona. ¡Haz tu pedido ahora!
+            Ubicados en el corazón de <strong class="text-navy">Campo Alegre</strong>. Ofrecemos frescura, variedad, corresponsal <strong class="text-navy">PAC Bancolombia</strong> y el mejor servicio a domicilio de la zona.
           </p>
 
           <!-- Botones de Acción -->
           <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
-            <a
-              href="https://wa.me/573225713087?text=Hola%20👋,%20quiero%20hacer%20un%20pedido%20a%20domicilio.%0A%0AEnseguida%20les%20envío%20mi%20lista%20de%20productos%20😊%0A%0A¿Me%20confirman%20disponibilidad,%20por%20favor?"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-full sm:w-auto bg-navy hover:bg-navy-dark text-white px-7 py-4 rounded-2xl font-bold transition-all text-center shadow-navy-glow hover:-translate-y-0.5 flex items-center justify-center gap-3 group"
-            >
-              <i class="fas fa-shopping-basket text-brandred group-hover:scale-110 transition-transform"></i>
-              Pedir Domicilio Ahora
-            </a>
-
             <button
               id="openQuickListBtn"
               type="button"
-              class="w-full sm:w-auto bg-white hover:bg-slate-50 text-navy border-2 border-navy/15 hover:border-navy/40 px-6 py-4 rounded-2xl font-bold transition-all flex items-center justify-center gap-2.5 shadow-sm"
+              class="w-full sm:w-auto bg-navy hover:bg-navy-dark text-white px-7 py-4 rounded-2xl font-bold transition-all text-center shadow-navy-glow hover:-translate-y-0.5 flex items-center justify-center gap-3 group"
             >
-              <i class="fas fa-list-check text-brandred"></i>
+              <i class="fas fa-bolt text-bancolombia-yellow group-hover:scale-125 transition-transform"></i>
               Armar Lista Rápida
             </button>
+
+            <a
+              href="https://api.whatsapp.com/send?phone=573225713087&text=Hola%20%F0%9F%91%8B%2C%20quiero%20hacer%20un%20pedido%20a%20domicilio.%0A%0AEnseguida%20les%20env%C3%ADo%20mi%20lista%20de%20productos%20%F0%9F%98%8A%0A%0A%C2%BFMe%20confirman%20disponibilidad%2C%20por%20favor%3F"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto bg-white hover:bg-slate-50 text-navy border-2 border-navy/15 hover:border-whatsapp px-6 py-4 rounded-2xl font-bold transition-all flex items-center justify-center gap-2.5 shadow-sm"
+            >
+              <i class="fab fa-whatsapp text-whatsapp text-xl"></i>
+              Chat Directo
+            </a>
           </div>
 
           <!-- Micro-beneficios -->
           <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-slate-500">
             <span class="flex items-center gap-1.5"><i class="fas fa-check-circle text-whatsapp"></i> Domicilios Express</span>
-            <span class="flex items-center gap-1.5"><i class="fas fa-check-circle text-whatsapp"></i> Todos los medios de pago</span>
-            <span class="flex items-center gap-1.5"><i class="fas fa-check-circle text-whatsapp"></i> 100% Frescura</span>
+            <span class="flex items-center gap-1.5"><i class="fas fa-check-circle text-whatsapp"></i> PAC Bancolombia</span>
+            <span class="flex items-center gap-1.5"><i class="fas fa-check-circle text-whatsapp"></i> Efectivo y Nequi</span>
           </div>
         </div>
 
-        <!-- Columna Derecha: Imagen Fachada Principal con composición moderna -->
+        <!-- Columna Derecha: Imagen Fachada Principal -->
         <div class="lg:col-span-6">
           <div class="relative max-w-xl mx-auto">
             <!-- Marco decorativo trasero -->
@@ -278,7 +318,7 @@
                   <i class="fas fa-motorcycle"></i>
                 </div>
                 <div class="text-left leading-tight">
-                  <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Servicio</p>
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">7:00 a.m. - 10:00 p.m.</p>
                   <p class="text-xs font-extrabold text-navy">Domicilio Express</p>
                 </div>
               </div>
@@ -345,7 +385,7 @@
         <!-- Foto 2 -->
         <button
           type="button"
-          onclick="openLightbox('Rapitienda (2).jpeg', 'Atención y servicio en la noche')"
+          onclick="openLightbox('Rapitienda (2).jpeg', 'Atención y servicio hasta las 10:00 p.m.')"
           class="reveal gallery-card group relative rounded-[2rem] overflow-hidden shadow-soft h-72 sm:h-80 border-4 border-white text-left focus:outline-none focus:ring-4 focus:ring-brandred/30"
         >
           <img
@@ -357,7 +397,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
           <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between text-white">
             <div>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-red-300">Siempre listos</span>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-red-300">Hasta las 10:00 p.m.</span>
               <h3 class="font-bold text-lg">Vista Nocturna</h3>
             </div>
             <span class="w-9 h-9 rounded-full bg-white/20 glass flex items-center justify-center group-hover:bg-brandred transition-colors">
@@ -394,7 +434,6 @@
 
     <!-- ==================== SECCIÓN CALIDAD (CORPORATIVO NAVY) ==================== -->
     <section id="calidad" class="relative bg-navy bg-dot-pattern-light py-20 sm:py-28 px-4 sm:px-6 text-white overflow-hidden">
-      <!-- Luces ambientales en colores de marca -->
       <div class="pointer-events-none absolute top-0 right-0 w-96 h-96 bg-brandred/20 blur-3xl rounded-full translate-x-1/3 -translate-y-1/3"></div>
       <div class="pointer-events-none absolute bottom-0 left-0 w-80 h-80 bg-blue-500/15 blur-3xl rounded-full -translate-x-1/3 translate-y-1/3"></div>
 
@@ -447,32 +486,121 @@
           </div>
 
           <div class="pt-2">
-            <a
-              href="https://wa.me/573225713087?text=Hola%20👋,%20quiero%20hacer%20un%20pedido%20a%20domicilio.%0A%0AEnseguida%20les%20envío%20mi%20lista%20de%20productos%20😊%0A%0A¿Me%20confirman%20disponibilidad,%20por%20favor?"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onclick="toggleQuickList(true)"
               class="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-brandred hover:bg-brandred-dark text-white font-bold shadow-red-glow transition-all hover:-translate-y-0.5"
             >
-              <i class="fab fa-whatsapp text-xl"></i>
-              Haz tu pedido por WhatsApp
-            </a>
+              <i class="fas fa-list-check text-lg"></i>
+              Armar mi pedido en segundos
+            </button>
           </div>
         </div>
 
       </div>
     </section>
 
+    <!-- ==================== PROTAGONISMO PAC BANCOLOMBIA ==================== -->
+    <section id="pac" class="py-16 sm:py-20 px-4 sm:px-6 bg-gradient-to-b from-slate-50 to-white">
+      <div class="max-w-6xl mx-auto reveal">
+        <div class="relative rounded-[2.5rem] bg-white border-2 border-amber-200/80 shadow-soft overflow-hidden p-6 sm:p-10 lg:p-12">
+          <!-- Franja decorativa superior estilo Bancolombia + Marca -->
+          <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-bancolombia-yellow via-navy to-brandred"></div>
+          <div class="pointer-events-none absolute -right-16 -bottom-16 w-72 h-72 rounded-full bg-bancolombia-yellow/15 blur-3xl"></div>
+
+          <div class="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+            <!-- Columna Izquierda: Logo PAC + Titular -->
+            <div class="lg:col-span-5 space-y-4 text-center lg:text-left">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100/80 text-navy text-xs font-extrabold uppercase tracking-wider">
+                <i class="fas fa-building-columns text-amber-600"></i>
+                Punto de Atención Cercano
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-1">
+                <div class="w-28 h-20 rounded-2xl bg-slate-50 border border-slate-200 p-2.5 flex items-center justify-center shadow-sm shrink-0">
+                  <img
+                    src="PAC BANCOLOMBIA.webp"
+                    alt="Corresponsal PAC Bancolombia"
+                    onerror="this.onerror=null; this.src='https://placehold.co/160x100/FDDA24/0D214F?text=PAC+Bancolombia';"
+                    class="w-full h-full object-contain"
+                  />
+                </div>
+                <div>
+                  <h2 class="text-2xl sm:text-3xl font-extrabold text-navy leading-tight">
+                    Corresponsal <span class="underline decoration-bancolombia-yellow decoration-4 underline-offset-4">PAC Bancolombia</span>
+                  </h2>
+                  <p class="text-xs font-bold text-slate-500 mt-1">Sin bajar al centro de Cartago</p>
+                </div>
+              </div>
+
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Haz tus diligencias bancarias aquí mismo en <strong>Campo Alegre</strong> de forma rápida, segura y aprovecha para llevar lo que necesitas para tu hogar.
+              </p>
+
+              <div class="pt-1">
+                <a
+                  href="https://api.whatsapp.com/send?phone=573225713087&text=Hola%20%F0%9F%91%8B%2C%20quisiera%20consultar%20si%20hay%20servicio%20disponible%20en%20el%20*PAC%20Bancolombia*%20en%20este%20momento."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-navy hover:bg-navy-dark text-white text-xs sm:text-sm font-bold transition-all shadow-md"
+                >
+                  <i class="fab fa-whatsapp text-whatsapp text-base"></i>
+                  Consultar disponibilidad PAC
+                </a>
+              </div>
+            </div>
+
+            <!-- Columna Derecha: Los 3 trámites clave -->
+            <div class="lg:col-span-7 grid sm:grid-cols-3 gap-4">
+              <!-- Trámite 1 -->
+              <div class="bg-slate-50 hover:bg-amber-50/50 rounded-3xl p-5 border border-slate-200/80 hover:border-amber-300 transition-all flex flex-col justify-between">
+                <div class="w-12 h-12 rounded-2xl bg-bancolombia-yellow/30 text-navy flex items-center justify-center mb-4">
+                  <i class="fas fa-hand-holding-dollar text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-navy text-base leading-snug">Retiros y consignaciones</h3>
+                  <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Saca efectivo o deposita a cuentas Bancolombia cerca de tu casa.</p>
+                </div>
+              </div>
+
+              <!-- Trámite 2 -->
+              <div class="bg-slate-50 hover:bg-amber-50/50 rounded-3xl p-5 border border-slate-200/80 hover:border-amber-300 transition-all flex flex-col justify-between">
+                <div class="w-12 h-12 rounded-2xl bg-brandred-soft text-brandred flex items-center justify-center mb-4">
+                  <i class="fas fa-file-invoice-dollar text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-navy text-base leading-snug">Pago de facturas y recibos</h3>
+                  <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Paga tus servicios públicos y convenios al instante.</p>
+                </div>
+              </div>
+
+              <!-- Trámite 3 -->
+              <div class="bg-slate-50 hover:bg-amber-50/50 rounded-3xl p-5 border border-slate-200/80 hover:border-amber-300 transition-all flex flex-col justify-between">
+                <div class="w-12 h-12 rounded-2xl bg-blue-50 text-navy flex items-center justify-center mb-4">
+                  <i class="fas fa-paper-plane text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-navy text-base leading-snug">Transferencias sin filas largas</h3>
+                  <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Ahorra tiempo evitando desplazamientos y esperas en bancos.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== MEDIOS DE PAGO ==================== -->
-    <section id="pagos" class="py-16 sm:py-20 bg-white border-b border-slate-200/70">
+    <section id="pagos" class="py-14 sm:py-18 bg-white border-y border-slate-200/70">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center reveal">
         <span class="text-brandred font-bold uppercase text-xs tracking-[0.25em]">Facilidad total</span>
-        <h3 class="text-navy font-extrabold text-2xl sm:text-3xl mt-2 mb-3">Aceptamos todos los medios de pago</h3>
-        <p class="text-slate-500 text-sm mb-10 max-w-lg mx-auto">Paga cómodamente en tienda o al recibir tu domicilio con el método que prefieras.</p>
+        <h3 class="text-navy font-extrabold text-2xl sm:text-3xl mt-2 mb-3">Medios de pago aceptados</h3>
+        <p class="text-slate-500 text-sm mb-10 max-w-lg mx-auto">Paga cómodamente en tienda o al recibir tu domicilio con cualquiera de estas opciones.</p>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 sm:gap-6 max-w-4xl mx-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-2xl mx-auto">
           
           <!-- Efectivo -->
-          <div class="group bg-slate-50 hover:bg-white rounded-3xl p-5 border border-slate-200/70 hover:border-green-300 shadow-sm hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 flex flex-col items-center justify-center gap-3">
+          <div class="group bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/70 hover:border-green-300 shadow-sm hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 flex flex-col items-center justify-center gap-3">
             <div class="w-16 h-16 rounded-2xl bg-green-50 flex items-center justify-center">
               <i class="fas fa-money-bill-wave text-3xl text-green-600 group-hover:scale-110 transition-transform"></i>
             </div>
@@ -480,7 +608,7 @@
           </div>
 
           <!-- Nequi -->
-          <div class="group bg-slate-50 hover:bg-white rounded-3xl p-5 border border-slate-200/70 hover:border-purple-300 shadow-sm hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 flex flex-col items-center justify-center gap-3">
+          <div class="group bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/70 hover:border-purple-300 shadow-sm hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 flex flex-col items-center justify-center gap-3">
             <div class="w-16 h-16 rounded-2xl bg-white p-2.5 flex items-center justify-center shadow-sm">
               <img
                 src="NEQUI.png"
@@ -492,29 +620,8 @@
             <span class="text-xs font-extrabold text-navy tracking-wider">NEQUI</span>
           </div>
 
-          <!-- Daviplata -->
-          <div class="group bg-slate-50 hover:bg-white rounded-3xl p-5 border border-slate-200/70 hover:border-red-300 shadow-sm hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 flex flex-col items-center justify-center gap-3">
-            <div class="w-16 h-16 rounded-2xl bg-white p-2.5 flex items-center justify-center shadow-sm">
-              <img
-                src="DAVIPLATA.jpg"
-                alt="Daviplata"
-                onerror="this.onerror=null; this.src='https://placehold.co/100x100/E32626/FFFFFF?text=Davi';"
-                class="w-full h-full object-contain group-hover:scale-110 transition-transform"
-              />
-            </div>
-            <span class="text-xs font-extrabold text-navy tracking-wider">DAVIPLATA</span>
-          </div>
-
-          <!-- Tarjetas -->
-          <div class="group bg-slate-50 hover:bg-white rounded-3xl p-5 border border-slate-200/70 hover:border-blue-300 shadow-sm hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 flex flex-col items-center justify-center gap-3">
-            <div class="w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center">
-              <i class="fas fa-credit-card text-3xl text-blue-600 group-hover:scale-110 transition-transform"></i>
-            </div>
-            <span class="text-xs font-extrabold text-navy tracking-wider">TARJETAS</span>
-          </div>
-
           <!-- PAC Bancolombia -->
-          <div class="col-span-2 sm:col-span-1 group bg-slate-50 hover:bg-white rounded-3xl p-5 border border-slate-200/70 hover:border-yellow-400 shadow-sm hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 flex flex-col items-center justify-center gap-3">
+          <div class="group bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/70 hover:border-yellow-400 shadow-sm hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 flex flex-col items-center justify-center gap-3">
             <div class="w-20 h-16 rounded-2xl bg-white p-2 flex items-center justify-center shadow-sm">
               <img
                 src="PAC BANCOLOMBIA.webp"
@@ -536,15 +643,15 @@
         <div class="grid lg:grid-cols-12 gap-8 items-stretch bg-white p-6 sm:p-10 rounded-[2.5rem] shadow-soft border border-slate-200/70">
           
           <!-- Información de contacto -->
-          <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
-            <div class="space-y-6">
+          <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+            <div class="space-y-5">
               <div>
-                <span class="text-xs font-bold uppercase tracking-[0.25em] text-brandred">Ubicación</span>
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-brandred">Ubicación y Horario</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-1 italic">Visítanos</h2>
                 <div class="h-1.5 w-16 bg-brandred rounded-full mt-3"></div>
               </div>
 
-              <div class="space-y-5">
+              <div class="space-y-4">
                 <!-- Dirección -->
                 <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
                   <div class="w-12 h-12 rounded-2xl bg-brandred-soft text-brandred flex items-center justify-center shrink-0">
@@ -562,6 +669,20 @@
                   </div>
                 </div>
 
+                <!-- Horario -->
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                  <div class="w-12 h-12 rounded-2xl bg-blue-50 text-navy flex items-center justify-center shrink-0">
+                    <i class="fas fa-clock text-xl"></i>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <h4 class="font-bold text-navy">Horario de Atención</h4>
+                      <span id="contactStatusPill" class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Abierto</span>
+                    </div>
+                    <p class="text-slate-600 text-sm font-medium mt-0.5">Todos los días: 7:00 a.m. – 10:00 p.m.</p>
+                  </div>
+                </div>
+
                 <!-- Teléfono / WhatsApp -->
                 <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
                   <div class="w-12 h-12 rounded-2xl bg-green-50 text-whatsapp flex items-center justify-center shrink-0">
@@ -576,7 +697,7 @@
                       </a>
                       <span class="text-slate-300">|</span>
                       <a
-                        href="https://wa.me/573225713087?text=Hola%20👋,%20tengo%20una%20consulta.%0A¿Me%20pueden%20ayudar?"
+                        href="https://api.whatsapp.com/send?phone=573225713087&text=Hola%20%F0%9F%91%8B%2C%20tengo%20una%20consulta.%0A%C2%BFMe%20pueden%20ayudar%3F"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="text-whatsapp-dark hover:underline"
@@ -602,11 +723,11 @@
           </div>
 
           <!-- Mapa Google Maps exacto del negocio -->
-          <div class="lg:col-span-7 min-h-[360px] sm:min-h-[420px] rounded-[2rem] overflow-hidden shadow-lg border-4 border-slate-100 bg-slate-100">
+          <div class="lg:col-span-7 min-h-[360px] sm:min-h-[450px] rounded-[2rem] overflow-hidden shadow-lg border-4 border-slate-100 bg-slate-100">
             <iframe
               title="Ubicación Rapitienda Campo Alegre en Cartago"
               src="https://maps.google.com/maps?q=Rapitienda%20Campo%20Alegre,%20Calle%2037%201A-04,%20Cartago,%20Valle%20del%20Cauca&t=&z=16&ie=UTF8&iwloc=&output=embed"
-              class="w-full h-full min-h-[360px] sm:min-h-[420px] border-0"
+              class="w-full h-full min-h-[360px] sm:min-h-[450px] border-0"
               allowfullscreen=""
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
@@ -630,11 +751,13 @@
       <div>
         <h3 class="font-extrabold text-xl tracking-tight">Rapitienda Campo Alegre</h3>
         <p class="text-blue-200 text-sm mt-1">Calle 37 1A-04, Campo Alegre · Cartago, Valle del Cauca</p>
+        <p class="text-blue-300/80 text-xs mt-1">Abierto todos los días de 7:00 a.m. a 10:00 p.m.</p>
       </div>
       <div class="flex flex-wrap justify-center gap-5 text-xs font-semibold text-blue-200">
         <a href="#inicio" class="hover:text-white transition-colors">Inicio</a>
         <a href="#galeria" class="hover:text-white transition-colors">Nuestra Tienda</a>
         <a href="#calidad" class="hover:text-white transition-colors">Calidad</a>
+        <a href="#pac" class="hover:text-white transition-colors">PAC Bancolombia</a>
         <a href="#pagos" class="hover:text-white transition-colors">Medios de Pago</a>
         <a href="#contacto" class="hover:text-white transition-colors">Visítanos</a>
       </div>
@@ -645,12 +768,11 @@
   </footer>
 
   <!-- ==================== BOTÓN FLOTANTE DE WHATSAPP ==================== -->
-  <a
-    href="https://wa.me/573225713087?text=Hola%20👋,%20tengo%20una%20consulta.%0A¿Me%20pueden%20ayudar?"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Escribir por WhatsApp a Rapitienda Campo Alegre"
-    class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 flex flex-col items-end group"
+  <button
+    type="button"
+    onclick="toggleQuickList(true)"
+    aria-label="Armar pedido rápido para WhatsApp"
+    class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 flex flex-col items-end group focus:outline-none"
   >
     <span class="bg-white text-navy font-bold text-[11px] py-1.5 px-3.5 rounded-full mb-2 shadow-lg border border-slate-100 group-hover:bg-navy group-hover:text-white transition-colors">
       ¿Qué necesitas hoy?
@@ -664,21 +786,22 @@
       />
       <i class="fab fa-whatsapp text-white text-3xl hidden px-1"></i>
     </div>
-  </a>
+  </button>
 
-  <!-- ==================== MODAL: ARMAR LISTA RÁPIDA DE PEDIDO ==================== -->
-  <div id="quickListModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
-    <div id="quickListBackdrop" class="absolute inset-0 bg-navy-dark/70 backdrop-blur-sm"></div>
-    <div class="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-100">
+  <!-- ==================== MODAL: ARMAR LISTA RÁPIDA + UN TOQUE + MEMORIA + DEVUELTA ==================== -->
+  <div id="quickListModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4">
+    <div id="quickListBackdrop" class="absolute inset-0 bg-navy-dark/75 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-lg max-h-[92vh] flex flex-col bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-100">
+      
       <!-- Header modal -->
-      <div class="bg-navy text-white px-6 py-5 flex items-center justify-between">
+      <div class="bg-navy text-white px-5 sm:px-6 py-4 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-brandred flex items-center justify-center">
+          <div class="w-10 h-10 rounded-xl bg-brandred flex items-center justify-center shrink-0">
             <i class="fas fa-shopping-basket"></i>
           </div>
           <div>
-            <h3 class="font-bold text-lg leading-tight">Arma tu lista de pedido</h3>
-            <p class="text-xs text-blue-200">Te lo llevamos a domicilio en Cartago</p>
+            <h3 class="font-bold text-base sm:text-lg leading-tight">Arma tu lista en segundos</h3>
+            <p id="modalHoursSubtitle" class="text-[11px] text-blue-200">Domicilios de 7:00 a.m. a 10:00 p.m.</p>
           </div>
         </div>
         <button id="closeQuickListBtn" type="button" aria-label="Cerrar" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
@@ -686,46 +809,153 @@
         </button>
       </div>
 
-      <!-- Cuerpo modal -->
-      <div class="p-6 space-y-4">
+      <!-- Cuerpo modal scrollable -->
+      <div class="p-5 sm:p-6 space-y-4 overflow-y-auto">
+        
+        <!-- 1. BOTONES DE "UN TOQUE" -->
         <div>
-          <label for="orderItemsInput" class="block text-xs font-bold uppercase tracking-wider text-navy mb-2">
-            ¿Qué productos necesitas?
-          </label>
-          <textarea
-            id="orderItemsInput"
-            rows="4"
-            placeholder="Ejemplo:&#10;- 1 libra de arroz&#10;- 1 leche entera&#10;- 1 paquete de arepas&#10;- 1 gaseosa familiar"
-            class="w-full rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-navy focus:ring-2 focus:ring-navy/10 p-4 text-sm outline-none transition-all resize-none"
-          ></textarea>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-navy flex items-center gap-1.5">
+              <i class="fas fa-bolt text-amber-500"></i> Agrega con un toque
+            </span>
+            <span class="text-[11px] text-slate-400">Toca varias veces para sumar</span>
+          </div>
+          <div id="quickChipsContainer" class="flex flex-wrap gap-1.5">
+            <button type="button" data-product="Cubeta de huevos" class="quick-chip px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-navy hover:text-white active:bg-brandred text-navy text-xs font-semibold transition-colors border border-slate-200/80">
+              + Cubeta de huevos
+            </button>
+            <button type="button" data-product="Bolsa de leche" class="quick-chip px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-navy hover:text-white active:bg-brandred text-navy text-xs font-semibold transition-colors border border-slate-200/80">
+              + Bolsa de leche
+            </button>
+            <button type="button" data-product="Libra de arroz" class="quick-chip px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-navy hover:text-white active:bg-brandred text-navy text-xs font-semibold transition-colors border border-slate-200/80">
+              + Libra de arroz
+            </button>
+            <button type="button" data-product="Aceite" class="quick-chip px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-navy hover:text-white active:bg-brandred text-navy text-xs font-semibold transition-colors border border-slate-200/80">
+              + Aceite
+            </button>
+            <button type="button" data-product="Pan / Arepa" class="quick-chip px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-navy hover:text-white active:bg-brandred text-navy text-xs font-semibold transition-colors border border-slate-200/80">
+              + Pan / Arepa
+            </button>
+            <button type="button" data-product="Gaseosa fría" class="quick-chip px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-navy hover:text-white active:bg-brandred text-navy text-xs font-semibold transition-colors border border-slate-200/80">
+              + Gaseosa fría
+            </button>
+            <button type="button" data-product="Hielo" class="quick-chip px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-navy hover:text-white active:bg-brandred text-navy text-xs font-semibold transition-colors border border-slate-200/80">
+              + Hielo
+            </button>
+          </div>
         </div>
 
-        <div class="grid sm:grid-cols-2 gap-3">
-          <div>
-            <label for="orderAddressInput" class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5">
-              Tu dirección (opcional)
-            </label>
+        <!-- Entrada manual para productos específicos -->
+        <div>
+          <label for="orderItemSingleInput" class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5">
+            O escribe algo específico
+          </label>
+          <div class="flex gap-2">
             <input
-              id="orderAddressInput"
+              id="orderItemSingleInput"
               type="text"
-              placeholder="Barrio / Dirección"
-              class="w-full rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-navy px-3.5 py-2.5 text-sm outline-none"
+              placeholder="Ej: 2 libras de papa, queso..."
+              class="flex-1 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-navy focus:ring-2 focus:ring-navy/10 px-3.5 py-2.5 text-sm outline-none transition-all"
             />
-          </div>
-          <div>
-            <label for="orderPaymentInput" class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5">
-              Medio de pago
-            </label>
-            <select
-              id="orderPaymentInput"
-              class="w-full rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-navy px-3.5 py-2.5 text-sm outline-none font-medium text-navy"
+            <button
+              id="addOrderItemBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-navy hover:bg-navy-dark text-white font-bold text-sm flex items-center gap-1.5 shrink-0 transition-colors shadow-sm"
             >
-              <option value="Efectivo">Efectivo</option>
-              <option value="Nequi">Nequi</option>
-              <option value="Daviplata">Daviplata</option>
-              <option value="Tarjeta">Tarjeta</option>
-              <option value="PAC Bancolombia">PAC Bancolombia</option>
-            </select>
+              <i class="fas fa-plus text-brandred text-xs"></i>
+              Agregar
+            </button>
+          </div>
+
+          <!-- Contenedor visual de la lista de productos -->
+          <div id="orderItemsListContainer" class="mt-3 max-h-36 overflow-y-auto rounded-2xl border border-slate-200 bg-slate-50 p-3 space-y-2">
+            <p id="emptyOrderListMsg" class="text-xs text-slate-400 text-center py-2.5 italic">
+              Tu lista está vacía. Toca un botón rápido arriba o escribe tu producto.
+            </p>
+            <ul id="orderItemsUl" class="space-y-1.5 hidden"></ul>
+          </div>
+        </div>
+
+        <!-- 2. DIRECCIÓN, MEDIO DE PAGO Y SELECTOR DE BILLETE -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-slate-500 flex items-center gap-1">
+              <i class="fas fa-brain text-navy/70"></i> Tus datos quedan guardados para tu próximo pedido
+            </span>
+            <button id="clearMemoryBtn" type="button" class="hidden text-[11px] font-bold text-brandred hover:underline">
+              Borrar datos
+            </button>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label for="orderAddressInput" class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-navy mb-1.5">
+                <span>Tu dirección</span>
+                <span id="savedBadge" class="hidden text-[10px] font-bold text-emerald-600 normal-case">
+                  <i class="fas fa-check-circle"></i> Recordada
+                </span>
+              </label>
+              <input
+                id="orderAddressInput"
+                type="text"
+                placeholder="Ej: Calle 38 #1A-20, Campo Alegre"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-navy px-3.5 py-2.5 text-sm outline-none"
+              />
+            </div>
+            <div>
+              <label for="orderPaymentInput" class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5">
+                Medio de pago
+              </label>
+              <select
+                id="orderPaymentInput"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-navy px-3.5 py-2.5 text-sm outline-none font-medium text-navy"
+              >
+                <option value="Efectivo">Efectivo</option>
+                <option value="Nequi">Nequi</option>
+                <option value="PAC Bancolombia">PAC Bancolombia</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 3. SELECTOR DE BILLETE PARA DEVUELTA EXACTA (SOLO CUANDO ES EFECTIVO) -->
+          <div id="cashBillContainer" class="rounded-2xl bg-emerald-50/70 border border-emerald-200/80 p-3 transition-all">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold text-navy flex items-center gap-1.5">
+                <i class="fas fa-money-bill-wave text-emerald-600"></i>
+                ¿Con qué billete pagas?
+              </span>
+              <span class="text-[10px] font-semibold text-emerald-700">Para llevar devuelta</span>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5">
+              <button
+                type="button"
+                data-bill="Exacto"
+                class="cash-bill-btn py-2 px-1.5 rounded-xl border border-emerald-200 bg-white text-navy hover:border-navy text-xs font-bold transition-all shadow-sm"
+              >
+                Exacto
+              </button>
+              <button
+                type="button"
+                data-bill="$20.000"
+                class="cash-bill-btn py-2 px-1.5 rounded-xl border border-emerald-200 bg-white text-navy hover:border-navy text-xs font-bold transition-all shadow-sm"
+              >
+                $20.000
+              </button>
+              <button
+                type="button"
+                data-bill="$50.000"
+                class="cash-bill-btn py-2 px-1.5 rounded-xl border border-emerald-200 bg-white text-navy hover:border-navy text-xs font-bold transition-all shadow-sm"
+              >
+                $50.000
+              </button>
+              <button
+                type="button"
+                data-bill="$100.000"
+                class="cash-bill-btn py-2 px-1.5 rounded-xl border border-emerald-200 bg-white text-navy hover:border-navy text-xs font-bold transition-all shadow-sm"
+              >
+                $100.000
+              </button>
+            </div>
           </div>
         </div>
 
@@ -769,8 +999,150 @@
   <!-- ==================== JAVASCRIPT INTERACTIVO ==================== -->
   <script>
     const WHATSAPP_PHONE = '573225713087';
+    const STORAGE_KEY_ADDRESS = 'rapitienda_ca_address';
+    const STORAGE_KEY_PAYMENT = 'rapitienda_ca_payment';
 
-    // Toast reutilizable (sin alert)
+    // Estado del billete seleccionado cuando paga en Efectivo
+    let selectedCashBill = '';
+
+    // ==================== 1. HORARIO INTELIGENTE EN TIEMPO REAL (7:00 AM - 10:00 PM COLOMBIA) ====================
+    function updateStoreHoursStatus() {
+      let colombiaHour = new Date().getHours();
+
+      try {
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/Bogota',
+          hour: 'numeric',
+          hour12: false
+        }).formatToParts(new Date());
+        const hourPart = parts.find(p => p.type === 'hour');
+        if (hourPart) {
+          colombiaHour = parseInt(hourPart.value, 10) % 24;
+        }
+      } catch (e) {}
+
+      const isOpen = colombiaHour >= 7 && colombiaHour < 22;
+
+      const badge = document.getElementById('storeStatusBadge');
+      const ping = document.getElementById('storeStatusPing');
+      const dot = document.getElementById('storeStatusDot');
+      const text = document.getElementById('storeStatusText');
+      const navDot = document.getElementById('navStatusDot');
+      const contactPill = document.getElementById('contactStatusPill');
+      const modalSubtitle = document.getElementById('modalHoursSubtitle');
+
+      if (isOpen) {
+        badge.className = 'inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-2 rounded-2xl text-xs font-bold tracking-wide shadow-sm text-left';
+        ping.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75';
+        dot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-600';
+        text.textContent = 'Abierto ahora · Domicilios activos hasta las 10:00 p.m.';
+
+        navDot.className = 'absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-whatsapp border-2 border-white rounded-full';
+        contactPill.className = 'text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+        contactPill.textContent = 'Abierto ahora';
+        modalSubtitle.textContent = 'Estamos abiertos · Te lo llevamos rápido en Cartago';
+      } else {
+        const openDayWord = colombiaHour >= 22 ? 'mañana' : 'hoy';
+        badge.className = 'inline-flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-900 px-4 py-2 rounded-2xl text-xs font-bold tracking-wide shadow-sm text-left';
+        ping.className = 'hidden';
+        dot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500';
+        text.textContent = `Cerrado ahora · Abrimos ${openDayWord} a las 7:00 a.m. — Déjanos tu lista`;
+
+        navDot.className = 'absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-amber-500 border-2 border-white rounded-full';
+        contactPill.className = 'text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+        contactPill.textContent = 'Abre 7:00 a.m.';
+        modalSubtitle.textContent = `Cerrado ahora · Déjanos tu lista lista para las 7:00 a.m.`;
+      }
+    }
+
+    // ==================== SELECTOR DE BILLETE (SOLO EFECTIVO) ====================
+    function updateCashBillVisibility() {
+      const paymentVal = document.getElementById('orderPaymentInput').value;
+      const container = document.getElementById('cashBillContainer');
+      if (paymentVal === 'Efectivo') {
+        container.classList.remove('hidden');
+      } else {
+        container.classList.add('hidden');
+      }
+    }
+
+    function renderCashBillSelection() {
+      document.querySelectorAll('.cash-bill-btn').forEach(btn => {
+        const billValue = btn.getAttribute('data-bill');
+        if (billValue === selectedCashBill) {
+          btn.className = 'cash-bill-btn py-2 px-1.5 rounded-xl border-2 border-navy bg-navy text-white text-xs font-bold transition-all shadow-md';
+        } else {
+          btn.className = 'cash-bill-btn py-2 px-1.5 rounded-xl border border-emerald-200 bg-white text-navy hover:border-navy text-xs font-bold transition-all shadow-sm';
+        }
+      });
+    }
+
+    // ==================== 2. MEMORIA INTELIGENTE (DIRECCIÓN Y MEDIO DE PAGO) ====================
+    function loadCustomerMemory() {
+      try {
+        const savedAddress = localStorage.getItem(STORAGE_KEY_ADDRESS) || '';
+        const savedPayment = localStorage.getItem(STORAGE_KEY_PAYMENT) || '';
+
+        const addressInput = document.getElementById('orderAddressInput');
+        const paymentSelect = document.getElementById('orderPaymentInput');
+        const savedBadge = document.getElementById('savedBadge');
+        const clearBtn = document.getElementById('clearMemoryBtn');
+
+        if (savedAddress) {
+          addressInput.value = savedAddress;
+          savedBadge.classList.remove('hidden');
+          clearBtn.classList.remove('hidden');
+        } else {
+          savedBadge.classList.add('hidden');
+          clearBtn.classList.add('hidden');
+        }
+
+        if (savedPayment && ['Efectivo', 'Nequi', 'PAC Bancolombia'].includes(savedPayment)) {
+          paymentSelect.value = savedPayment;
+        }
+      } catch (e) {}
+
+      updateCashBillVisibility();
+    }
+
+    function saveCustomerMemory() {
+      try {
+        const addressVal = document.getElementById('orderAddressInput').value.trim();
+        const paymentVal = document.getElementById('orderPaymentInput').value;
+        const savedBadge = document.getElementById('savedBadge');
+        const clearBtn = document.getElementById('clearMemoryBtn');
+
+        localStorage.setItem(STORAGE_KEY_ADDRESS, addressVal);
+        localStorage.setItem(STORAGE_KEY_PAYMENT, paymentVal);
+
+        if (addressVal) {
+          savedBadge.classList.remove('hidden');
+          clearBtn.classList.remove('hidden');
+        } else {
+          savedBadge.classList.add('hidden');
+          clearBtn.classList.add('hidden');
+        }
+      } catch (e) {}
+
+      updateCashBillVisibility();
+    }
+
+    function clearCustomerMemory() {
+      try {
+        localStorage.removeItem(STORAGE_KEY_ADDRESS);
+        localStorage.removeItem(STORAGE_KEY_PAYMENT);
+      } catch (e) {}
+      document.getElementById('orderAddressInput').value = '';
+      document.getElementById('orderPaymentInput').value = 'Efectivo';
+      document.getElementById('savedBadge').classList.add('hidden');
+      document.getElementById('clearMemoryBtn').classList.add('hidden');
+      selectedCashBill = '';
+      renderCashBillSelection();
+      updateCashBillVisibility();
+      showToast('Datos guardados borrados');
+    }
+
+    // ==================== TOAST REUTILIZABLE ====================
     let toastTimeout;
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -781,10 +1153,10 @@
       toastTimeout = setTimeout(() => {
         toast.classList.add('opacity-0', 'translate-y-4');
         toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2600);
+      }, 2500);
     }
 
-    // Copiar dirección al portapapeles de forma compatible con iframes
+    // Copiar dirección al portapapeles
     function copyAddress() {
       const address = 'Calle 37 1A-04, Campo Alegre, Cartago, Valle del Cauca';
       try {
@@ -802,7 +1174,7 @@
       }
     }
 
-    // Lightbox de galería
+    // ==================== LIGHTBOX DE GALERÍA ====================
     const lightboxModal = document.getElementById('lightboxModal');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxCaption = document.getElementById('lightboxCaption');
@@ -821,35 +1193,168 @@
       document.body.classList.remove('overflow-hidden');
     }
 
-    // Modal Lista Rápida de Pedido
+    // ==================== MODAL LISTA RÁPIDA + BOTONES UN TOQUE ====================
     const quickListModal = document.getElementById('quickListModal');
-    function toggleQuickList(open) {
+    let quickListItems = [];
+
+    window.toggleQuickList = function(open) {
       quickListModal.classList.toggle('hidden', !open);
       quickListModal.classList.toggle('flex', open);
       document.body.classList.toggle('overflow-hidden', open);
+      if (open) {
+        loadCustomerMemory();
+      }
+    };
+
+    function formatItemLabel(entry) {
+      return entry.qty > 1 ? `${entry.qty}x ${entry.name}` : entry.name;
     }
 
-    function sendQuickListWhatsApp() {
-      const items = document.getElementById('orderItemsInput').value.trim();
-      const address = document.getElementById('orderAddressInput').value.trim();
-      const payment = document.getElementById('orderPaymentInput').value;
+    function renderQuickListItems() {
+      const ul = document.getElementById('orderItemsUl');
+      const emptyMsg = document.getElementById('emptyOrderListMsg');
 
-      if (!items) {
-        showToast('Escribe al menos un producto en tu lista');
-        document.getElementById('orderItemsInput').focus();
+      ul.innerHTML = '';
+
+      if (quickListItems.length === 0) {
+        emptyMsg.classList.remove('hidden');
+        ul.classList.add('hidden');
         return;
       }
 
-      let message = 'Hola 👋, quiero hacer un pedido a domicilio en *Rapitienda Campo Alegre*:\n\n';
-      message += '*Mi lista de productos:*\n' + items + '\n\n';
-      if (address) {
-        message += '*Dirección:* ' + address + '\n';
-      }
-      message += '*Medio de pago:* ' + payment + '\n\n';
-      message += '¿Me confirman disponibilidad, por favor? 😊';
+      emptyMsg.classList.add('hidden');
+      ul.classList.remove('hidden');
 
-      const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+      quickListItems.forEach((entry, index) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200/80 text-sm text-navy font-medium shadow-sm';
+
+        const textSpan = document.createElement('span');
+        textSpan.className = 'truncate';
+        textSpan.textContent = `${index + 1}. ${formatItemLabel(entry)}`;
+
+        const controls = document.createElement('div');
+        controls.className = 'flex items-center gap-1 shrink-0';
+
+        // Botón restar / eliminar
+        const minusBtn = document.createElement('button');
+        minusBtn.type = 'button';
+        minusBtn.className = 'w-6 h-6 rounded-lg bg-slate-100 hover:bg-red-50 text-slate-500 hover:text-brandred flex items-center justify-center text-xs transition-colors';
+        minusBtn.innerHTML = entry.qty > 1 ? '<i class="fas fa-minus text-[10px]"></i>' : '<i class="fas fa-trash-alt text-[10px]"></i>';
+        minusBtn.addEventListener('click', () => {
+          if (entry.qty > 1) {
+            entry.qty -= 1;
+          } else {
+            quickListItems.splice(index, 1);
+          }
+          renderQuickListItems();
+        });
+
+        // Botón sumar unidad
+        const plusBtn = document.createElement('button');
+        plusBtn.type = 'button';
+        plusBtn.className = 'w-6 h-6 rounded-lg bg-slate-100 hover:bg-navy hover:text-white text-navy flex items-center justify-center text-xs transition-colors';
+        plusBtn.innerHTML = '<i class="fas fa-plus text-[10px]"></i>';
+        plusBtn.addEventListener('click', () => {
+          entry.qty += 1;
+          renderQuickListItems();
+        });
+
+        controls.appendChild(minusBtn);
+        controls.appendChild(plusBtn);
+
+        li.appendChild(textSpan);
+        li.appendChild(controls);
+        ul.appendChild(li);
+      });
+    }
+
+    function addOrIncrementItem(productName) {
+      const cleanName = productName.trim();
+      if (!cleanName) return;
+
+      const existing = quickListItems.find(
+        item => item.name.toLowerCase() === cleanName.toLowerCase()
+      );
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        quickListItems.push({ name: cleanName, qty: 1 });
+      }
+      renderQuickListItems();
+    }
+
+    function addProductFromInput() {
+      const input = document.getElementById('orderItemSingleInput');
+      const rawValue = input.value.trim();
+      if (!rawValue) return;
+
+      const parsedItems = rawValue
+        .split(/[\n,]+/)
+        .map(s => s.replace(/^[-•*]\s*/, '').trim())
+        .filter(Boolean);
+
+      parsedItems.forEach(item => addOrIncrementItem(item));
+
+      input.value = '';
+      input.focus();
+    }
+
+    function sendQuickListWhatsApp() {
+      const pendingInput = document.getElementById('orderItemSingleInput').value.trim();
+      if (pendingInput) {
+        addProductFromInput();
+      }
+
+      if (quickListItems.length === 0) {
+        showToast('Toca un producto rápido o escribe lo que necesitas');
+        document.getElementById('orderItemSingleInput').focus();
+        return;
+      }
+
+      // Guardamos dirección y medio de pago automáticamente para futuras compras
+      saveCustomerMemory();
+
+      const address = document.getElementById('orderAddressInput').value.trim();
+      const payment = document.getElementById('orderPaymentInput').value;
+
+      // Formatear medio de pago incluyendo el billete si es Efectivo
+      let paymentLine = `💳 *Medio de pago:* ${payment}`;
+      if (payment === 'Efectivo' && selectedCashBill) {
+        if (selectedCashBill === 'Exacto') {
+          paymentLine = '💳 *Medio de pago:* Efectivo (Pago exacto)';
+        } else {
+          paymentLine = `💳 *Medio de pago:* Efectivo (Paga con ${selectedCashBill} - llevar devuelta)`;
+        }
+      }
+
+      const formattedList = quickListItems
+        .map((entry, idx) => `${idx + 1}. ${formatItemLabel(entry)}`)
+        .join('\n');
+
+      const lines = [
+        'Hola 👋, quiero hacer un pedido a domicilio en *Rapitienda Campo Alegre*:',
+        '',
+        '📋 *Mi lista de productos:*',
+        formattedList,
+        ''
+      ];
+
+      if (address) {
+        lines.push(`📍 *Dirección:* ${address}`);
+      }
+      lines.push(paymentLine);
+      lines.push('');
+      lines.push('¿Me confirman disponibilidad, por favor? 😊');
+
+      const message = lines.join('\n');
+      const url = `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(message)}`;
       window.open(url, '_blank', 'noopener,noreferrer');
+
+      quickListItems = [];
+      selectedCashBill = '';
+      renderQuickListItems();
+      renderCashBillSelection();
       toggleQuickList(false);
       showToast('Abriendo WhatsApp con tu lista...');
     }
@@ -870,6 +1375,9 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       initReveal();
+      updateStoreHoursStatus();
+      loadCustomerMemory();
+      setInterval(updateStoreHoursStatus, 60000);
 
       // Menú móvil
       const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -879,11 +1387,47 @@
         link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
       });
 
+      // Chips rápidos de "Un Toque"
+      document.querySelectorAll('.quick-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const prod = chip.getAttribute('data-product');
+          addOrIncrementItem(prod);
+          chip.classList.remove('chip-pop');
+          void chip.offsetWidth;
+          chip.classList.add('chip-pop');
+        });
+      });
+
+      // Botones rápidos de "¿Con qué billete pagas?"
+      document.querySelectorAll('.cash-bill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const bill = btn.getAttribute('data-bill');
+          // Si toca el mismo botón otra vez, se desmarca (opcional)
+          selectedCashBill = selectedCashBill === bill ? '' : bill;
+          renderCashBillSelection();
+          btn.classList.remove('chip-pop');
+          void btn.offsetWidth;
+          btn.classList.add('chip-pop');
+        });
+      });
+
       // Eventos Modal Lista Rápida
       document.getElementById('openQuickListBtn').addEventListener('click', () => toggleQuickList(true));
       document.getElementById('closeQuickListBtn').addEventListener('click', () => toggleQuickList(false));
       document.getElementById('quickListBackdrop').addEventListener('click', () => toggleQuickList(false));
+      document.getElementById('addOrderItemBtn').addEventListener('click', addProductFromInput);
+      document.getElementById('orderItemSingleInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addProductFromInput();
+        }
+      });
       document.getElementById('sendQuickListBtn').addEventListener('click', sendQuickListWhatsApp);
+
+      // Guardado en tiempo real de Memoria Inteligente y visibilidad de billetes
+      document.getElementById('orderAddressInput').addEventListener('input', saveCustomerMemory);
+      document.getElementById('orderPaymentInput').addEventListener('change', saveCustomerMemory);
+      document.getElementById('clearMemoryBtn').addEventListener('click', clearCustomerMemory);
 
       // Eventos Lightbox
       document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
